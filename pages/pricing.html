@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Plans - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="pricing.html" class="text-primary font-medium">Pricing</a>
+                    <a href="register.html?type=vendor" class="text-dark font-medium hover:text-primary transition">Become a Vendor</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Simple, Transparent Pricing</h1>
+            <p class="text-white/80 text-xl max-w-2xl mx-auto">Choose the perfect plan for your business. Start free, upgrade when you're ready.</p>
+            
+            <!-- Billing Toggle -->
+            <div class="flex items-center justify-center mt-8 space-x-4">
+                <span class="text-white font-medium" id="monthlyLabel">Monthly</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="billingToggle" class="sr-only peer">
+                    <div class="w-14 h-7 bg-white/30 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all"></div>
+                </label>
+                <span class="text-white font-medium" id="yearlyLabel">Yearly <span class="bg-accent text-dark text-xs px-2 py-0.5 rounded-full ml-1">Save 20%</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="py-20 -mt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Starter Plan -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 transform hover:-translate-y-2 transition">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-seedling text-3xl text-gray-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">Starter</h3>
+                        <p class="text-gray-500 mt-2">Perfect for getting started</p>
+                        <div class="mt-6">
+                            <span class="text-5xl font-bold text-dark">Free</span>
+                        </div>
+                        <p class="text-gray-500 mt-2">10% commission on sales</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Up to 10 product listings</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Basic store customization</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Standard payment processing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Basic analytics dashboard</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Email support</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Featured listings</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html?type=vendor&plan=starter" class="block w-full text-center py-4 border-2 border-primary text-primary rounded-full font-semibold hover:bg-primary hover:text-white transition">
+                        Get Started Free
+                    </a>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="bg-gradient-to-b from-primary to-secondary rounded-3xl shadow-xl p-8 transform scale-105 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-accent text-dark px-4 py-1 rounded-full text-sm font-bold">MOST POPULAR</span>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-rocket text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Professional</h3>
+                        <p class="text-white/80 mt-2">For growing businesses</p>
+                        <div class="mt-6">
+                            <span class="text-5xl font-bold text-white monthly-price">$29</span>
+                            <span class="text-5xl font-bold text-white yearly-price hidden">$23</span>
+                            <span class="text-white/80">/month</span>
+                        </div>
+                        <p class="text-white/80 mt-2">7% commission on sales</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8 text-white">
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Unlimited product listings</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Advanced store customization</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Priority payment processing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Advanced analytics & reports</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>5 featured listings/month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Priority email & chat support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check mr-3"></i>
+                            <span>Promotional tools</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html?type=vendor&plan=pro" class="block w-full text-center py-4 bg-white text-primary rounded-full font-semibold hover:shadow-xl transition">
+                        Start 14-Day Trial
+                    </a>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 transform hover:-translate-y-2 transition">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-building text-3xl text-accent"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">Business</h3>
+                        <p class="text-gray-500 mt-2">For established sellers</p>
+                        <div class="mt-6">
+                            <span class="text-5xl font-bold text-dark monthly-price">$79</span>
+                            <span class="text-5xl font-bold text-dark yearly-price hidden">$63</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <p class="text-gray-500 mt-2">5% commission on sales</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Everything in Professional</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Dedicated account manager</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Custom branding options</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">API access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Unlimited featured listings</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">24/7 phone support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Multi-user access</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html?type=vendor&plan=business" class="block w-full text-center py-4 bg-accent text-dark rounded-full font-semibold hover:shadow-xl transition">
+                        Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission Structure -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark">Transparent Commission Structure</h2>
+                <p class="text-gray-600 mt-4">Only pay when you make a sale. No hidden fees.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="px-6 py-4 text-left font-semibold text-dark rounded-l-lg">Plan</th>
+                                <th class="px-6 py-4 text-center font-semibold text-dark">Commission Rate</th>
+                                <th class="px-6 py-4 text-center font-semibold text-dark">Payment Processing</th>
+                                <th class="px-6 py-4 text-center font-semibold text-dark rounded-r-lg">Payout</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="px-6 py-4 font-medium">Starter</td>
+                                <td class="px-6 py-4 text-center">10%</td>
+                                <td class="px-6 py-4 text-center">2.9% + $0.30</td>
+                                <td class="px-6 py-4 text-center">Weekly</td>
+                            </tr>
+                            <tr class="border-b bg-primary/5">
+                                <td class="px-6 py-4 font-medium">Professional</td>
+                                <td class="px-6 py-4 text-center font-bold text-primary">7%</td>
+                                <td class="px-6 py-4 text-center">2.5% + $0.25</td>
+                                <td class="px-6 py-4 text-center">Bi-weekly</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Business</td>
+                                <td class="px-6 py-4 text-center font-bold text-accent">5%</td>
+                                <td class="px-6 py-4 text-center">2.2% + $0.20</td>
+                                <td class="px-6 py-4 text-center">Daily</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advertising Options -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Boost Your Sales</span>
+                <h2 class="text-3xl font-bold text-dark mt-2">Advertising & Promotion</h2>
+                <p class="text-gray-600 mt-4">Get more visibility with our advertising options</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Featured Listing -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Featured Listing</h3>
+                    <p class="text-gray-600 mb-4">Get your product to the top of search results</p>
+                    <div class="text-3xl font-bold text-primary mb-4">$9.99<span class="text-sm font-normal text-gray-500">/week</span></div>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                        <li>✓ Top position in category</li>
+                        <li>✓ "Featured" badge</li>
+                        <li>✓ 3x more visibility</li>
+                    </ul>
+                    <button class="w-full py-3 border-2 border-primary text-primary rounded-full font-semibold hover:bg-primary hover:text-white transition">
+                        Promote Product
+                    </button>
+                </div>
+
+                <!-- Homepage Banner -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center border-2 border-primary">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-ad text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Homepage Banner</h3>
+                    <p class="text-gray-600 mb-4">Premium ad space on our homepage slider</p>
+                    <div class="text-3xl font-bold text-primary mb-4">$299<span class="text-sm font-normal text-gray-500">/week</span></div>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                        <li>✓ Full-width banner ad</li>
+                        <li>✓ 100K+ impressions</li>
+                        <li>✓ Link to your store</li>
+                    </ul>
+                    <button class="w-full py-3 bg-primary text-white rounded-full font-semibold hover:bg-secondary transition">
+                        Book Ad Slot
+                    </button>
+                </div>
+
+                <!-- Sponsored Category -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bullhorn text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">Sponsored Category</h3>
+                    <p class="text-gray-600 mb-4">Dominate an entire category page</p>
+                    <div class="text-3xl font-bold text-primary mb-4">$149<span class="text-sm font-normal text-gray-500">/week</span></div>
+                    <ul class="text-sm text-gray-600 space-y-2 mb-6">
+                        <li>✓ Category page banner</li>
+                        <li>✓ Featured vendor spot</li>
+                        <li>✓ Newsletter inclusion</li>
+                    </ul>
+                    <button class="w-full py-3 border-2 border-accent text-accent rounded-full font-semibold hover:bg-accent hover:text-white transition">
+                        Sponsor Category
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-dark">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="bg-white rounded-xl shadow">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-dark" onclick="toggleFaq(this)">
+                        <span>When do I get paid?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden">
+                        <p class="text-gray-600">Payment schedules depend on your plan. Starter vendors receive weekly payouts, Professional vendors get bi-weekly payouts, and Business vendors enjoy daily payouts. All payments are processed via your connected bank account or PayPal.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-dark" onclick="toggleFaq(this)">
+                        <span>Can I change my plan anytime?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden">
+                        <p class="text-gray-600">Yes! You can upgrade or downgrade your plan at any time. Upgrades take effect immediately, and downgrades will apply at the end of your current billing cycle. Prorated charges will be applied accordingly.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-dark" onclick="toggleFaq(this)">
+                        <span>What payment methods do you support?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden">
+                        <p class="text-gray-600">We support all major credit cards (Visa, Mastercard, American Express), PayPal, bank transfers, and various local payment methods depending on your region. For Business plans, we also support invoicing.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-dark" onclick="toggleFaq(this)">
+                        <span>Is there a contract or commitment?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden">
+                        <p class="text-gray-600">No long-term contracts required! All plans are month-to-month (or annual if you choose yearly billing for the discount). You can cancel anytime without any cancellation fees.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-dark" onclick="toggleFaq(this)">
+                        <span>Do you offer refunds?</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-4 hidden">
+                        <p class="text-gray-600">Yes, we offer a 14-day money-back guarantee for all paid plans. If you're not satisfied within the first 14 days, contact our support team for a full refund.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Ready to Start Selling?</h2>
+            <p class="text-white/80 mb-8 max-w-2xl mx-auto">Join thousands of successful vendors on GlobsConnect. No credit card required to get started.</p>
+            <a href="register.html?type=vendor" class="inline-block bg-white text-primary px-8 py-4 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105">
+                Create Free Account <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="../index.html" class="flex items-center space-x-3 mb-4 md:mb-0 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                    </span>
+                </a>
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Billing toggle
+        const billingToggle = document.getElementById('billingToggle');
+        const monthlyPrices = document.querySelectorAll('.monthly-price');
+        const yearlyPrices = document.querySelectorAll('.yearly-price');
+
+        billingToggle.addEventListener('change', function() {
+            monthlyPrices.forEach(el => el.classList.toggle('hidden'));
+            yearlyPrices.forEach(el => el.classList.toggle('hidden'));
+        });
+
+        // FAQ toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>

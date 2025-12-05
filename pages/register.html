@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - GlobsConnect</title>
+    
+    <!-- Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50 min-h-screen antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <a href="../index.html" class="text-gray-600 hover:text-primary transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Registration Type Selection -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-dark mb-4">Join GlobsConnect</h1>
+                <p class="text-gray-600">Choose how you want to be part of our global marketplace</p>
+            </div>
+
+            <!-- Account Type Cards -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12" id="accountTypeSelection">
+                <!-- Customer Account -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 cursor-pointer border-2 border-transparent hover:border-primary transition account-type-card" data-type="customer">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-user text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-2">Customer Account</h3>
+                        <p class="text-gray-600 mb-6">Shop products, book services, and learn new skills from our global vendors.</p>
+                        <ul class="text-left space-y-3 mb-6">
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Browse all categories
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Save favorites & wishlist
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Track orders & bookings
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Leave reviews & ratings
+                            </li>
+                        </ul>
+                        <span class="text-primary font-semibold">Free Forever</span>
+                    </div>
+                </div>
+
+                <!-- Vendor Account -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 cursor-pointer border-2 border-transparent hover:border-secondary transition account-type-card" data-type="vendor">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-store text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-2">Vendor Account</h3>
+                        <p class="text-gray-600 mb-6">Sell products, offer services, and reach customers worldwide.</p>
+                        <ul class="text-left space-y-3 mb-6">
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Create your online store
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                List unlimited products
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Vendor dashboard & analytics
+                            </li>
+                            <li class="flex items-center text-gray-600">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                Secure payment processing
+                            </li>
+                        </ul>
+                        <span class="text-secondary font-semibold">10% Commission on Sales</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registrationForm" class="bg-white rounded-2xl shadow-lg p-8 hidden">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold text-dark">
+                        <span id="formTitle">Create Your Account</span>
+                    </h2>
+                    <button id="backToSelection" class="text-gray-500 hover:text-primary transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Change account type
+                    </button>
+                </div>
+
+                <form id="registerForm" data-validate class="space-y-6">
+                    <input type="hidden" id="accountType" name="account_type" value="">
+                    
+                    <!-- Personal Information -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">First Name *</label>
+                            <input type="text" name="first_name" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Last Name *</label>
+                            <input type="text" name="last_name" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                placeholder="Enter your last name">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                        <input type="email" name="email" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                            placeholder="Enter your email">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Phone Number *</label>
+                        <input type="tel" name="phone" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                            placeholder="+1 234 567 890">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Password *</label>
+                            <div class="relative">
+                                <input type="password" name="password" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                    placeholder="Create a strong password">
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600" onclick="togglePassword(this)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Minimum 8 characters</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Confirm Password *</label>
+                            <input type="password" name="confirm_password" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                placeholder="Confirm your password">
+                        </div>
+                    </div>
+
+                    <!-- Vendor-specific fields -->
+                    <div id="vendorFields" class="hidden space-y-6 border-t pt-6">
+                        <h3 class="text-lg font-semibold text-dark">Business Information</h3>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Business/Store Name *</label>
+                            <input type="text" name="business_name" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                placeholder="Your store or business name">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Business Category *</label>
+                            <select name="business_category" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input">
+                                <option value="">Select a category</option>
+                                <option value="fashion">Fashion & Style</option>
+                                <option value="beauty">Beauty & Wellness</option>
+                                <option value="crafts">Handmade Crafts</option>
+                                <option value="tours">Tour Guide Services</option>
+                                <option value="education">Education & Tutoring</option>
+                                <option value="skills">Skills & Courses</option>
+                                <option value="creative">Creative Design</option>
+                                <option value="multiple">Multiple Categories</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Business Description</label>
+                            <textarea name="business_description" rows="3"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                placeholder="Tell customers about your business..."></textarea>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Country *</label>
+                                <select name="country" 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input">
+                                    <option value="">Select country</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="NG">Nigeria</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">City *</label>
+                                <input type="text" name="city" 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition form-input"
+                                    placeholder="Your city">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Plan for Vendors -->
+                    <div id="subscriptionPlans" class="hidden border-t pt-6">
+                        <h3 class="text-lg font-semibold text-dark mb-4">Choose Your Plan</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <!-- Free Plan -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="subscription" value="free" class="hidden peer" checked>
+                                <div class="border-2 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/5 transition">
+                                    <div class="text-center">
+                                        <h4 class="font-bold text-dark">Starter</h4>
+                                        <div class="text-3xl font-bold text-primary my-2">Free</div>
+                                        <p class="text-sm text-gray-500">10% commission</p>
+                                        <ul class="text-xs text-gray-600 mt-3 space-y-1">
+                                            <li>✓ Up to 10 listings</li>
+                                            <li>✓ Basic analytics</li>
+                                            <li>✓ Email support</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Pro Plan -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="subscription" value="pro" class="hidden peer">
+                                <div class="border-2 rounded-xl p-4 peer-checked:border-secondary peer-checked:bg-secondary/5 transition relative">
+                                    <span class="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-secondary text-white text-xs px-2 py-0.5 rounded-full">Popular</span>
+                                    <div class="text-center">
+                                        <h4 class="font-bold text-dark">Professional</h4>
+                                        <div class="text-3xl font-bold text-secondary my-2">$29<span class="text-sm font-normal">/mo</span></div>
+                                        <p class="text-sm text-gray-500">7% commission</p>
+                                        <ul class="text-xs text-gray-600 mt-3 space-y-1">
+                                            <li>✓ Unlimited listings</li>
+                                            <li>✓ Advanced analytics</li>
+                                            <li>✓ Priority support</li>
+                                            <li>✓ Featured listings</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Business Plan -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="subscription" value="business" class="hidden peer">
+                                <div class="border-2 rounded-xl p-4 peer-checked:border-accent peer-checked:bg-accent/5 transition">
+                                    <div class="text-center">
+                                        <h4 class="font-bold text-dark">Business</h4>
+                                        <div class="text-3xl font-bold text-accent my-2">$79<span class="text-sm font-normal">/mo</span></div>
+                                        <p class="text-sm text-gray-500">5% commission</p>
+                                        <ul class="text-xs text-gray-600 mt-3 space-y-1">
+                                            <li>✓ Everything in Pro</li>
+                                            <li>✓ Dedicated manager</li>
+                                            <li>✓ API access</li>
+                                            <li>✓ Custom branding</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Facial Security Pass Section -->
+                    <div id="facialSecuritySection" class="border-t pt-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-dark flex items-center">
+                                <i class="fas fa-shield-alt text-primary mr-2"></i>
+                                Facial Security Pass
+                            </h3>
+                            <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-semibold">
+                                <i class="fas fa-lock mr-1"></i>Required
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 text-sm mb-6">
+                            For enhanced security and fraud prevention, please capture your face photo. This will be used to verify your identity.
+                        </p>
+
+                        <!-- Facial Capture Container -->
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <!-- Camera Preview / Captured Image -->
+                            <div class="relative mb-4">
+                                <!-- Video Preview -->
+                                <div id="cameraContainer" class="relative aspect-[4/3] max-w-md mx-auto bg-gray-900 rounded-xl overflow-hidden">
+                                    <video id="videoPreview" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+                                    
+                                    <!-- Placeholder when camera is off -->
+                                    <div id="cameraPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400">
+                                        <div class="w-24 h-24 border-4 border-dashed border-gray-500 rounded-full flex items-center justify-center mb-4">
+                                            <i class="fas fa-user text-4xl"></i>
+                                        </div>
+                                        <p class="text-sm">Click "Start Camera" to begin</p>
+                                    </div>
+
+                                    <!-- Face Guide Overlay -->
+                                    <div id="faceGuide" class="absolute inset-0 pointer-events-none hidden">
+                                        <svg class="w-full h-full" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+                                            <ellipse cx="200" cy="140" rx="80" ry="100" fill="none" stroke="rgba(99, 102, 241, 0.8)" stroke-width="3" stroke-dasharray="10,5">
+                                                <animate attributeName="stroke-dashoffset" values="0;15" dur="1s" repeatCount="indefinite"/>
+                                            </ellipse>
+                                            <text x="200" y="270" text-anchor="middle" fill="white" font-size="14" font-family="sans-serif">Position your face inside the oval</text>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Captured Image Preview -->
+                                    <img id="capturedImage" class="w-full h-full object-cover hidden" alt="Captured photo">
+                                    
+                                    <!-- Canvas for capture (hidden) -->
+                                    <canvas id="captureCanvas" class="hidden"></canvas>
+                                </div>
+
+                                <!-- Security Badge -->
+                                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white px-4 py-1 rounded-full shadow-lg">
+                                    <span class="text-xs font-semibold text-primary">
+                                        <i class="fas fa-fingerprint mr-1"></i>Biometric Verification
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Status Message -->
+                            <div id="facialStatus" class="text-center mb-4">
+                                <p id="statusMessage" class="text-gray-600 text-sm">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    Please take a clear photo of your face for security verification
+                                </p>
+                            </div>
+
+                            <!-- Camera Controls -->
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button type="button" id="startCameraBtn" onclick="startCamera()" 
+                                    class="flex items-center px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-secondary transition">
+                                    <i class="fas fa-video mr-2"></i>Start Camera
+                                </button>
+                                
+                                <button type="button" id="captureBtn" onclick="capturePhoto()" 
+                                    class="flex items-center px-6 py-3 bg-green-500 text-white rounded-full font-medium hover:bg-green-600 transition hidden">
+                                    <i class="fas fa-camera mr-2"></i>Capture Photo
+                                </button>
+                                
+                                <button type="button" id="retakeBtn" onclick="retakePhoto()" 
+                                    class="flex items-center px-6 py-3 bg-gray-500 text-white rounded-full font-medium hover:bg-gray-600 transition hidden">
+                                    <i class="fas fa-redo mr-2"></i>Retake
+                                </button>
+                            </div>
+
+                            <!-- Verification Checkmarks -->
+                            <div id="verificationChecks" class="mt-6 hidden">
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <div class="flex items-center text-sm" id="check-face">
+                                        <i class="fas fa-spinner fa-spin text-gray-400 mr-2"></i>
+                                        <span class="text-gray-500">Face Detected</span>
+                                    </div>
+                                    <div class="flex items-center text-sm" id="check-lighting">
+                                        <i class="fas fa-spinner fa-spin text-gray-400 mr-2"></i>
+                                        <span class="text-gray-500">Good Lighting</span>
+                                    </div>
+                                    <div class="flex items-center text-sm" id="check-quality">
+                                        <i class="fas fa-spinner fa-spin text-gray-400 mr-2"></i>
+                                        <span class="text-gray-500">Image Quality</span>
+                                    </div>
+                                    <div class="flex items-center text-sm" id="check-verified">
+                                        <i class="fas fa-spinner fa-spin text-gray-400 mr-2"></i>
+                                        <span class="text-gray-500">Verified</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hidden input to store facial data -->
+                            <input type="hidden" id="facialData" name="facial_data" value="">
+                            <input type="hidden" id="facialVerified" name="facial_verified" value="false">
+                        </div>
+
+                        <!-- Security Notice -->
+                        <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-shield-alt text-blue-500 mt-0.5 mr-3"></i>
+                                <div class="text-sm text-blue-800">
+                                    <strong>Security Notice:</strong> Your facial data is encrypted and stored securely. 
+                                    It will only be used for identity verification and fraud prevention. 
+                                    We comply with GDPR and data protection regulations.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="space-y-4">
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" name="terms" required class="mt-1 mr-3">
+                            <span class="text-gray-600 text-sm">
+                                I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> 
+                                and <a href="#" class="text-primary hover:underline">Privacy Policy</a>
+                            </span>
+                        </label>
+
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" name="facial_consent" required class="mt-1 mr-3">
+                            <span class="text-gray-600 text-sm">
+                                I consent to the collection and processing of my facial data for security verification purposes
+                            </span>
+                        </label>
+                        
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" name="newsletter" class="mt-1 mr-3">
+                            <span class="text-gray-600 text-sm">
+                                Send me updates about new features, promotions, and tips
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                        disabled>
+                        <span id="submitBtnText">Complete Facial Verification First</span>
+                    </button>
+
+                    <!-- Social Registration -->
+                    <div class="relative my-8">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center">
+                            <span class="bg-white px-4 text-gray-500 text-sm">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <button type="button" class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-google text-red-500 text-xl"></i>
+                        </button>
+                        <button type="button" class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-facebook text-blue-600 text-xl"></i>
+                        </button>
+                        <button type="button" class="flex items-center justify-center py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fab fa-apple text-gray-800 text-xl"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-gray-600">
+                        Already have an account? <a href="login.html" class="text-primary font-semibold hover:underline">Sign In</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // ========================
+        // Facial Security Pass System
+        // ========================
+        let videoStream = null;
+        let facialVerificationComplete = false;
+
+        async function startCamera() {
+            try {
+                const video = document.getElementById('videoPreview');
+                const placeholder = document.getElementById('cameraPlaceholder');
+                const faceGuide = document.getElementById('faceGuide');
+                const startBtn = document.getElementById('startCameraBtn');
+                const captureBtn = document.getElementById('captureBtn');
+                const statusMessage = document.getElementById('statusMessage');
+
+                // Request camera access
+                videoStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'user',
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    } 
+                });
+
+                video.srcObject = videoStream;
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                faceGuide.classList.remove('hidden');
+                startBtn.classList.add('hidden');
+                captureBtn.classList.remove('hidden');
+                
+                statusMessage.innerHTML = '<i class="fas fa-check-circle text-green-500 mr-1"></i>Camera active - Position your face in the oval and click Capture';
+                statusMessage.classList.remove('text-gray-600');
+                statusMessage.classList.add('text-green-600');
+
+            } catch (error) {
+                console.error('Camera error:', error);
+                const statusMessage = document.getElementById('statusMessage');
+                statusMessage.innerHTML = '<i class="fas fa-exclamation-triangle text-red-500 mr-1"></i>Camera access denied. Please allow camera access to continue.';
+                statusMessage.classList.remove('text-gray-600');
+                statusMessage.classList.add('text-red-600');
+                
+                showToast('Camera access is required for facial verification', 'error');
+            }
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('videoPreview');
+            const canvas = document.getElementById('captureCanvas');
+            const capturedImage = document.getElementById('capturedImage');
+            const faceGuide = document.getElementById('faceGuide');
+            const captureBtn = document.getElementById('captureBtn');
+            const retakeBtn = document.getElementById('retakeBtn');
+            const verificationChecks = document.getElementById('verificationChecks');
+            const statusMessage = document.getElementById('statusMessage');
+            const facialDataInput = document.getElementById('facialData');
+
+            // Set canvas size to match video
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // Draw the video frame to canvas
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Convert to base64
+            const imageData = canvas.toDataURL('image/jpeg', 0.8);
+            facialDataInput.value = imageData;
+
+            // Show captured image
+            capturedImage.src = imageData;
+            capturedImage.classList.remove('hidden');
+            video.classList.add('hidden');
+            faceGuide.classList.add('hidden');
+
+            // Update buttons
+            captureBtn.classList.add('hidden');
+            retakeBtn.classList.remove('hidden');
+
+            // Stop the video stream
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+            }
+
+            // Show verification process
+            statusMessage.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>Verifying your photo...';
+            statusMessage.classList.remove('text-green-600');
+            statusMessage.classList.add('text-blue-600');
+            
+            verificationChecks.classList.remove('hidden');
+
+            // Simulate verification checks
+            runVerificationChecks();
+        }
+
+        function runVerificationChecks() {
+            const checks = ['check-face', 'check-lighting', 'check-quality', 'check-verified'];
+            
+            checks.forEach((checkId, index) => {
+                setTimeout(() => {
+                    const checkEl = document.getElementById(checkId);
+                    const icon = checkEl.querySelector('i');
+                    const text = checkEl.querySelector('span');
+                    
+                    icon.classList.remove('fa-spinner', 'fa-spin', 'text-gray-400');
+                    icon.classList.add('fa-check-circle', 'text-green-500');
+                    text.classList.remove('text-gray-500');
+                    text.classList.add('text-green-700', 'font-medium');
+
+                    // After all checks complete
+                    if (index === checks.length - 1) {
+                        setTimeout(() => {
+                            completeVerification();
+                        }, 500);
+                    }
+                }, (index + 1) * 800);
+            });
+        }
+
+        function completeVerification() {
+            const statusMessage = document.getElementById('statusMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const facialVerifiedInput = document.getElementById('facialVerified');
+
+            facialVerificationComplete = true;
+            facialVerifiedInput.value = 'true';
+
+            statusMessage.innerHTML = '<i class="fas fa-check-circle text-green-500 mr-1"></i>Facial verification complete! Your security pass has been created.';
+            statusMessage.classList.remove('text-blue-600');
+            statusMessage.classList.add('text-green-600');
+
+            // Enable submit button
+            submitBtn.disabled = false;
+            submitBtnText.textContent = 'Create Account';
+
+            showToast('Facial Security Pass verified successfully!', 'success');
+        }
+
+        function retakePhoto() {
+            const capturedImage = document.getElementById('capturedImage');
+            const placeholder = document.getElementById('cameraPlaceholder');
+            const retakeBtn = document.getElementById('retakeBtn');
+            const startBtn = document.getElementById('startCameraBtn');
+            const verificationChecks = document.getElementById('verificationChecks');
+            const statusMessage = document.getElementById('statusMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const facialDataInput = document.getElementById('facialData');
+            const facialVerifiedInput = document.getElementById('facialVerified');
+
+            // Reset everything
+            capturedImage.classList.add('hidden');
+            capturedImage.src = '';
+            placeholder.classList.remove('hidden');
+            retakeBtn.classList.add('hidden');
+            startBtn.classList.remove('hidden');
+            verificationChecks.classList.add('hidden');
+            
+            facialDataInput.value = '';
+            facialVerifiedInput.value = 'false';
+            facialVerificationComplete = false;
+
+            // Reset verification checks
+            const checks = ['check-face', 'check-lighting', 'check-quality', 'check-verified'];
+            checks.forEach(checkId => {
+                const checkEl = document.getElementById(checkId);
+                const icon = checkEl.querySelector('i');
+                const text = checkEl.querySelector('span');
+                
+                icon.classList.remove('fa-check-circle', 'text-green-500');
+                icon.classList.add('fa-spinner', 'fa-spin', 'text-gray-400');
+                text.classList.remove('text-green-700', 'font-medium');
+                text.classList.add('text-gray-500');
+            });
+
+            statusMessage.innerHTML = '<i class="fas fa-info-circle mr-1"></i>Please take a clear photo of your face for security verification';
+            statusMessage.classList.remove('text-green-600', 'text-blue-600');
+            statusMessage.classList.add('text-gray-600');
+
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Complete Facial Verification First';
+        }
+
+        // ========================
+        // Account type selection
+        // ========================
+        const accountTypeCards = document.querySelectorAll('.account-type-card');
+        const accountTypeSelection = document.getElementById('accountTypeSelection');
+        const registrationForm = document.getElementById('registrationForm');
+        const vendorFields = document.getElementById('vendorFields');
+        const subscriptionPlans = document.getElementById('subscriptionPlans');
+        const accountTypeInput = document.getElementById('accountType');
+        const formTitle = document.getElementById('formTitle');
+        const backToSelection = document.getElementById('backToSelection');
+
+        accountTypeCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const type = this.dataset.type;
+                accountTypeInput.value = type;
+                
+                accountTypeSelection.classList.add('hidden');
+                registrationForm.classList.remove('hidden');
+                
+                if (type === 'vendor') {
+                    formTitle.textContent = 'Create Vendor Account';
+                    vendorFields.classList.remove('hidden');
+                    subscriptionPlans.classList.remove('hidden');
+                    // Make vendor fields required
+                    vendorFields.querySelectorAll('input, select').forEach(field => {
+                        if (field.name !== 'business_description') {
+                            field.required = true;
+                        }
+                    });
+                } else {
+                    formTitle.textContent = 'Create Customer Account';
+                    vendorFields.classList.add('hidden');
+                    subscriptionPlans.classList.add('hidden');
+                    // Remove required from vendor fields
+                    vendorFields.querySelectorAll('input, select').forEach(field => {
+                        field.required = false;
+                    });
+                }
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        backToSelection.addEventListener('click', function() {
+            registrationForm.classList.add('hidden');
+            accountTypeSelection.classList.remove('hidden');
+            
+            // Stop camera if running
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+            }
+            retakePhoto();
+        });
+
+        // Toggle password visibility
+        function togglePassword(btn) {
+            const input = btn.parentElement.querySelector('input');
+            const icon = btn.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check facial verification
+            if (!facialVerificationComplete) {
+                showToast('Please complete facial verification first', 'error');
+                return;
+            }
+            
+            // Simulate registration
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            console.log('Registration data:', data);
+            
+            // Show success message
+            showToast('Account created successfully with Facial Security Pass! Redirecting...', 'success');
+            
+            // Redirect after delay
+            setTimeout(() => {
+                if (data.account_type === 'vendor') {
+                    window.location.href = 'vendor-dashboard.html';
+                } else {
+                    window.location.href = '../index.html';
+                }
+            }, 2000);
+        });
+
+        // Check URL params for pre-selected type
+        const urlParams = new URLSearchParams(window.location.search);
+        const typeParam = urlParams.get('type');
+        if (typeParam === 'vendor') {
+            document.querySelector('[data-type="vendor"]').click();
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>

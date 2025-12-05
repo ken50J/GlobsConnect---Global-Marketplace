@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Creative - GlobsConnect In-House Designs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="fashion.html" class="text-dark font-medium hover:text-primary transition">Fashion</a>
+                    <a href="beauty.html" class="text-dark font-medium hover:text-primary transition">Beauty</a>
+                    <a href="crafts.html" class="text-dark font-medium hover:text-primary transition">Crafts</a>
+                    <a href="tours.html" class="text-dark font-medium hover:text-primary transition">Tours</a>
+                    <a href="education.html" class="text-dark font-medium hover:text-primary transition">Education</a>
+                    <a href="skills.html" class="text-dark font-medium hover:text-primary transition">Skills</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Hero -->
+    <section class="relative h-64 md:h-80 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=600&fit=crop" alt="Weekly Creative Hero" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/80 to-purple-600/70"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-white mb-8 md:mb-0">
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-medium animate-pulse"><i class="fas fa-fire mr-2"></i>New This Week!</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Weekly Creative</h1>
+                        <p class="text-white/90 max-w-lg">Exclusive in-house designs curated by our creative team. Fresh releases every week!</p>
+                    </div>
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce">
+                        <i class="fas fa-magic text-6xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <section class="bg-gradient-to-r from-primary to-secondary py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center space-x-4 text-white">
+                <i class="fas fa-clock"></i>
+                <span class="font-medium">New designs drop every Monday at 10 AM GMT</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">Week 24/2025</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- This Week's Collection -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">This Week's Collection</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Handpicked designs created exclusively by the GlobsConnect creative team. Limited editions available.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Design Card 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=400&fit=crop" alt="Design 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            <span class="bg-gradient-to-r from-primary to-secondary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                                <i class="fas fa-crown mr-1"></i>EXCLUSIVE
+                            </span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 text-dark px-2 py-1 rounded-full text-xs font-bold">
+                                12 left
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Modern Business Card Template</h3>
+                        <p class="text-sm text-gray-500 mb-3">Professional & minimalist design</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-primary">$29</span>
+                                <span class="text-sm text-gray-400 line-through ml-2">$59</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Card 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=400&h=400&fit=crop" alt="Design 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-gradient-to-r from-primary to-secondary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                                <i class="fas fa-crown mr-1"></i>EXCLUSIVE
+                            </span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 text-dark px-2 py-1 rounded-full text-xs font-bold">
+                                8 left
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Social Media Kit - 50 Posts</h3>
+                        <p class="text-sm text-gray-500 mb-3">Instagram, Facebook & LinkedIn</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-primary">$49</span>
+                                <span class="text-sm text-gray-400 line-through ml-2">$99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Card 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop" alt="Design 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-gradient-to-r from-primary to-secondary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                                <i class="fas fa-crown mr-1"></i>EXCLUSIVE
+                            </span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold animate-pulse">
+                                3 left!
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Dashboard UI Kit - Figma</h3>
+                        <p class="text-sm text-gray-500 mb-3">100+ Components included</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-primary">$79</span>
+                                <span class="text-sm text-gray-400 line-through ml-2">$159</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Card 4 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=400&fit=crop" alt="Design 4" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-gradient-to-r from-primary to-secondary text-white px-3 py-1 rounded-full text-xs font-semibold">
+                                <i class="fas fa-crown mr-1"></i>EXCLUSIVE
+                            </span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 text-dark px-2 py-1 rounded-full text-xs font-bold">
+                                15 left
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Brand Identity Starter Pack</h3>
+                        <p class="text-sm text-gray-500 mb-3">Logo + Colors + Typography</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-primary">$149</span>
+                                <span class="text-sm text-gray-400 line-through ml-2">$299</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular From Previous Weeks -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">Still Available - Best Sellers</h2>
+                <p class="text-gray-600">Popular designs from previous weeks that are still in stock</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Previous Week Card 1 -->
+                <div class="bg-gray-50 rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400&h=300&fit=crop" alt="Previous Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">WEEK 23</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">E-commerce Website Template</h3>
+                        <p class="text-sm text-gray-500 mb-3">Fully responsive & customizable</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$199</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous Week Card 2 -->
+                <div class="bg-gray-50 rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=400&h=300&fit=crop" alt="Previous Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">WEEK 22</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Pitch Deck Presentation</h3>
+                        <p class="text-sm text-gray-500 mb-3">30+ Slides PowerPoint & Keynote</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$59</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous Week Card 3 -->
+                <div class="bg-gray-50 rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=300&fit=crop" alt="Previous Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">WEEK 21</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-dark mb-2">Icon Pack - 500 Icons</h3>
+                        <p class="text-sm text-gray-500 mb-3">SVG, PNG, AI formats included</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">$39</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                Get Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-2xl mx-auto">
+                <i class="fas fa-bell text-white text-4xl mb-6"></i>
+                <h2 class="text-3xl font-bold text-white mb-4">Never Miss a Drop!</h2>
+                <p class="text-white/90 mb-8">Subscribe to get notified when new weekly designs are released. Be the first to grab limited editions.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <input type="email" placeholder="Enter your email" class="px-6 py-3 rounded-full text-dark focus:outline-none focus:ring-2 focus:ring-accent w-full sm:w-80">
+                    <button class="bg-accent text-white px-8 py-3 rounded-full font-bold hover:bg-amber-600 transition">
+                        <i class="fas fa-paper-plane mr-2"></i>Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="../index.html" class="flex items-center space-x-3 mb-4 md:mb-0 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                    </span>
+                </a>
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

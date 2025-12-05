@@ -1,0 +1,3478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GlobsConnect</title>
+    
+    <!-- Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .sidebar-link { transition: all 0.3s ease; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,0.1); }
+        .stat-card { transition: transform 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .table-row:hover { background: #f8fafc; }
+        #loginSection, #dashboardSection { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 antialiased">
+    
+    <!-- Login Section -->
+    <section id="loginSection" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-600 to-pink-500">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4">
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="relative">
+                        <div class="w-14 h-14 bg-gradient-to-br from-violet-600 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-globe-americas text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white text-[8px]"></i>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">Admin Login</h1>
+                <p class="text-gray-500 mt-2">
+                    <span class="font-semibold bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text text-transparent">GlobsConnect</span> Dashboard
+                </p>
+            </div>
+            
+            <div id="loginError" class="hidden bg-red-100 text-red-700 p-3 rounded-lg mb-4">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <span id="loginErrorText">Invalid credentials</span>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        <input type="email" id="loginEmail" required
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500"
+                            placeholder="admin@globsconnect.com">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" id="loginPassword" required
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+                
+                <button type="submit" id="loginBtn"
+                    class="w-full bg-gradient-to-r from-violet-600 to-pink-500 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                    <span id="loginBtnText">Login to Dashboard</span>
+                    <i id="loginSpinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <a href="../index.html" class="text-violet-600 hover:underline">
+                    <i class="fas fa-arrow-left mr-1"></i> Back to Website
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-0 h-full w-64 bg-gradient-to-b from-violet-700 to-violet-900 text-white z-50">
+            <div class="p-4 border-b border-violet-600">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-extrabold tracking-tight">
+                            <span class="text-white">Globs</span><span class="text-violet-200">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-violet-300 uppercase tracking-widest -mt-1">Admin Dashboard</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-4">
+                <a href="#dashboard" class="sidebar-link active flex items-center px-4 py-3" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#products" class="sidebar-link flex items-center px-4 py-3" data-section="products">
+                    <i class="fas fa-box w-6"></i>
+                    <span>Products</span>
+                </a>
+                <a href="#orders" class="sidebar-link flex items-center px-4 py-3" data-section="orders">
+                    <i class="fas fa-shopping-cart w-6"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="#users" class="sidebar-link flex items-center px-4 py-3" data-section="users">
+                    <i class="fas fa-users w-6"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#vendors" class="sidebar-link flex items-center px-4 py-3" data-section="vendors">
+                    <i class="fas fa-store w-6"></i>
+                    <span>Vendors</span>
+                </a>
+                <a href="#categories" class="sidebar-link flex items-center px-4 py-3" data-section="categories">
+                    <i class="fas fa-tags w-6"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#locations" class="sidebar-link flex items-center px-4 py-3" data-section="locations">
+                    <i class="fas fa-map-marker-alt w-6"></i>
+                    <span>Login Locations</span>
+                </a>
+                <a href="#facial-security" class="sidebar-link flex items-center px-4 py-3" data-section="facial-security">
+                    <i class="fas fa-user-shield w-6"></i>
+                    <span>Facial Security</span>
+                </a>
+                <a href="#treasure-game" class="sidebar-link flex items-center px-4 py-3" data-section="treasure-game">
+                    <i class="fas fa-coins w-6"></i>
+                    <span>Treasure Game</span>
+                </a>
+                <a href="#team" class="sidebar-link flex items-center px-4 py-3" data-section="team">
+                    <i class="fas fa-user-tie w-6"></i>
+                    <span>Team Management</span>
+                </a>
+                <a href="#settings" class="sidebar-link flex items-center px-4 py-3" data-section="settings">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-violet-600">
+                <button id="logoutBtn" class="w-full flex items-center justify-center px-4 py-2 bg-red-500 hover:bg-red-600 rounded-lg transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 min-h-screen">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800" id="pageTitle">Dashboard Overview</h2>
+                    <p class="text-gray-500 text-sm" id="currentDate"></p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-500 hover:text-violet-600">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute top-0 right-0 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-violet-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-violet-600"></i>
+                        </div>
+                        <span class="font-medium text-gray-700" id="adminName">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="contentDashboard" class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Sales</p>
+                                <h3 class="text-2xl font-bold text-gray-800" id="statSales">€0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-euro-sign text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-green-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i>+12% from last month</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Orders</p>
+                                <h3 class="text-2xl font-bold text-gray-800" id="statOrders">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-cart text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-blue-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i>+8% from last month</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Users</p>
+                                <h3 class="text-2xl font-bold text-gray-800" id="statUsers">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-purple-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i>+15% from last month</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Products</p>
+                                <h3 class="text-2xl font-bold text-gray-800" id="statProducts">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-box text-pink-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <p class="text-pink-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i>+5% from last month</p>
+                    </div>
+                </div>
+
+                <!-- Recent Orders & Pending Vendors -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Orders -->
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="p-4 border-b flex items-center justify-between">
+                            <h3 class="font-semibold text-gray-800">Recent Orders</h3>
+                            <a href="#orders" class="text-violet-600 text-sm hover:underline" data-section="orders">View All</a>
+                        </div>
+                        <div class="p-4">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="text-left text-gray-500 text-sm">
+                                        <th class="pb-3">Order ID</th>
+                                        <th class="pb-3">Customer</th>
+                                        <th class="pb-3">Amount</th>
+                                        <th class="pb-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable">
+                                    <tr class="table-row">
+                                        <td colspan="4" class="text-center py-8 text-gray-400">
+                                            <i class="fas fa-inbox text-4xl mb-2"></i>
+                                            <p>No orders yet</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pending Vendor Approvals -->
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="p-4 border-b flex items-center justify-between">
+                            <h3 class="font-semibold text-gray-800">Pending Vendor Approvals</h3>
+                            <a href="#vendors" class="text-violet-600 text-sm hover:underline" data-section="vendors">View All</a>
+                        </div>
+                        <div class="p-4">
+                            <div id="pendingVendorsList">
+                                <div class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-store text-4xl mb-2"></i>
+                                    <p>No pending vendor requests</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="contentProducts" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold">All Products</h3>
+                    <button onclick="showAddProductModal()" class="bg-violet-600 text-white px-4 py-2 rounded-lg hover:bg-violet-700 transition">
+                        <i class="fas fa-plus mr-2"></i>Add Product
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 px-2">Image</th>
+                                <th class="pb-3 px-2">Name</th>
+                                <th class="pb-3 px-2">Category</th>
+                                <th class="pb-3 px-2">Price</th>
+                                <th class="pb-3 px-2">Stock</th>
+                                <th class="pb-3 px-2">Status</th>
+                                <th class="pb-3 px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <tr>
+                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-box text-4xl mb-2"></i>
+                                    <p>No products found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="contentOrders" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold">All Orders</h3>
+                    <select class="border border-gray-300 rounded-lg px-4 py-2" id="orderStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 px-2">Order ID</th>
+                                <th class="pb-3 px-2">Customer</th>
+                                <th class="pb-3 px-2">Items</th>
+                                <th class="pb-3 px-2">Total</th>
+                                <th class="pb-3 px-2">Date</th>
+                                <th class="pb-3 px-2">Status</th>
+                                <th class="pb-3 px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                                    <p>No orders found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="contentUsers" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold">All Users</h3>
+                    <div class="flex space-x-2">
+                        <input type="text" placeholder="Search users..." class="border border-gray-300 rounded-lg px-4 py-2" id="userSearch">
+                        <select class="border border-gray-300 rounded-lg px-4 py-2" id="userRoleFilter">
+                            <option value="">All Roles</option>
+                            <option value="customer">Customer</option>
+                            <option value="vendor">Vendor</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 px-2">User</th>
+                                <th class="pb-3 px-2">Email</th>
+                                <th class="pb-3 px-2">Role</th>
+                                <th class="pb-3 px-2">Joined</th>
+                                <th class="pb-3 px-2">Status</th>
+                                <th class="pb-3 px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-users text-4xl mb-2"></i>
+                                    <p>No users found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Vendors Section -->
+            <div id="contentVendors" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold">Vendor Management</h3>
+                    <select class="border border-gray-300 rounded-lg px-4 py-2" id="vendorStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left text-gray-500 text-sm border-b">
+                                <th class="pb-3 px-2">Business Name</th>
+                                <th class="pb-3 px-2">Owner</th>
+                                <th class="pb-3 px-2">Products</th>
+                                <th class="pb-3 px-2">Sales</th>
+                                <th class="pb-3 px-2">Status</th>
+                                <th class="pb-3 px-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendorsTable">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-store text-4xl mb-2"></i>
+                                    <p>No vendors found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="contentCategories" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold">Categories</h3>
+                    <button onclick="showAddCategoryModal()" class="bg-violet-600 text-white px-4 py-2 rounded-lg hover:bg-violet-700 transition">
+                        <i class="fas fa-plus mr-2"></i>Add Category
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="categoriesGrid">
+                    <div class="bg-white rounded-xl shadow-sm p-4 text-center text-gray-400">
+                        <i class="fas fa-tags text-4xl mb-2"></i>
+                        <p>No categories found</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Locations Section -->
+            <div id="contentLocations" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-semibold">Login Locations & Security</h3>
+                        <p class="text-gray-500 text-sm">Monitor vendor and user login activity, detect VPNs, and manage IP blocking</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="loadLoginLocations()" class="px-4 py-2 bg-violet-100 text-violet-700 rounded-lg hover:bg-violet-200 transition">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                        <button onclick="exportLoginData()" class="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Location Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Logins</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statTotalLogins">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-sign-in-alt text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Active Sessions</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statActiveSessions">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-red-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">VPN Detected</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statVpnDetected">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-red-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Countries</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statCountries">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-globe text-purple-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <select id="filterStatus" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                            <option value="">All Status</option>
+                            <option value="success">Success</option>
+                            <option value="failed">Failed</option>
+                            <option value="blocked">Blocked</option>
+                        </select>
+                        <select id="filterVpn" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                            <option value="">All Connections</option>
+                            <option value="true">VPN/Proxy Only</option>
+                            <option value="false">Regular Only</option>
+                        </select>
+                        <select id="filterCountry" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                            <option value="">All Countries</option>
+                        </select>
+                        <input type="date" id="filterStartDate" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500" placeholder="Start Date">
+                        <button onclick="applyLocationFilters()" class="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">
+                            <i class="fas fa-filter mr-2"></i>Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Map Preview -->
+                <div class="bg-gradient-to-br from-gray-900 to-violet-900 rounded-xl shadow-sm p-6 mb-6 overflow-hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-white font-semibold flex items-center">
+                            <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse mr-2"></span>
+                            Live Activity Map
+                        </h4>
+                        <div class="flex space-x-4 text-sm">
+                            <span class="text-gray-300"><span class="inline-block w-3 h-3 bg-green-400 rounded-full mr-1"></span> Vendors</span>
+                            <span class="text-gray-300"><span class="inline-block w-3 h-3 bg-blue-400 rounded-full mr-1"></span> Customers</span>
+                            <span class="text-gray-300"><span class="inline-block w-3 h-3 bg-red-400 rounded-full mr-1"></span> VPN</span>
+                        </div>
+                    </div>
+                    <div id="adminLiveMap" class="h-64 relative bg-gray-800/50 rounded-lg overflow-hidden">
+                        <!-- SVG World Map -->
+                        <svg viewBox="0 0 1000 500" class="w-full h-full opacity-30">
+                            <g fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.5">
+                                <path d="M150,80 Q200,60 250,80 L280,100 Q300,120 280,150 L250,180 Q220,200 180,190 L140,160 Q120,130 150,80Z"/>
+                                <path d="M220,220 Q250,210 270,240 L280,300 Q270,360 240,380 L220,350 Q200,300 220,220Z"/>
+                                <path d="M450,80 Q500,70 540,90 L560,120 Q550,150 520,140 L480,130 Q450,120 450,80Z"/>
+                                <path d="M460,160 Q500,150 530,180 L540,250 Q520,320 480,330 L450,290 Q440,220 460,160Z"/>
+                                <path d="M560,60 Q650,50 750,80 L820,120 Q850,160 820,200 L750,220 Q680,230 620,200 L580,150 Q550,100 560,60Z"/>
+                                <path d="M780,280 Q830,270 860,300 L870,340 Q850,370 810,360 L780,330 Q760,300 780,280Z"/>
+                            </g>
+                        </svg>
+                        <div id="mapPoints" class="absolute inset-0">
+                            <!-- Map points will be added here -->
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white text-sm">
+                            <p id="mapLastUpdate">Last updated: --</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suspicious Activity Alert -->
+                <div id="suspiciousAlert" class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 hidden">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-exclamation-triangle text-red-500"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-red-800">Suspicious Activity Detected</h4>
+                            <p class="text-red-600 text-sm" id="suspiciousCount">0 VPN/Proxy connections detected recently</p>
+                        </div>
+                        <button onclick="viewSuspiciousLogins()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Login History Table -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b flex justify-between items-center">
+                        <h4 class="font-semibold">Login History</h4>
+                        <div class="text-sm text-gray-500">
+                            Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> records
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">IP Address</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Device</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Security</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Time</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loginHistoryBody" class="divide-y">
+                                <tr>
+                                    <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                                        <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                                        <p>Loading login data...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="p-4 border-t flex justify-between items-center">
+                        <button onclick="prevLocationPage()" id="prevPageBtn" class="px-4 py-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50" disabled>
+                            <i class="fas fa-chevron-left mr-2"></i>Previous
+                        </button>
+                        <span class="text-gray-600">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                        <button onclick="nextLocationPage()" id="nextPageBtn" class="px-4 py-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50" disabled>
+                            Next<i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facial Security Section -->
+            <div id="contentFacialSecurity" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-semibold flex items-center">
+                            <i class="fas fa-user-shield text-violet-600 mr-2"></i>
+                            Facial Security Pass Management
+                        </h3>
+                        <p class="text-gray-500 text-sm">Monitor and manage user facial security passes</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="loadFacialSecurityData()" class="px-4 py-2 bg-violet-100 text-violet-700 rounded-lg hover:bg-violet-200 transition">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                        <button onclick="exportFacialData()" class="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facial Security Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Passes</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statTotalPasses">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-id-badge text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Verified</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statVerifiedPasses">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check-circle text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-yellow-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Pending Review</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statPendingPasses">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-yellow-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-4 border-l-4 border-red-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Flagged</p>
+                                <p class="text-2xl font-bold text-gray-800" id="statFlaggedPasses">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-red-500 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flagged Alert -->
+                <div id="facialFlaggedAlert" class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 hidden">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-exclamation-triangle text-red-500"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-red-800">Attention Required</h4>
+                            <p class="text-red-600 text-sm" id="facialFlaggedCount">Some facial security passes require manual review</p>
+                        </div>
+                        <button onclick="viewFlaggedPasses()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                            View Flagged
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <select id="facialFilterStatus" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                            <option value="">All Status</option>
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <input type="text" id="facialSearchInput" placeholder="Search by name or email..." class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                        <input type="date" id="facialFilterDate" class="px-4 py-2 border rounded-lg focus:outline-none focus:border-violet-500">
+                        <button onclick="applyFacialFilters()" class="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">
+                            <i class="fas fa-filter mr-2"></i>Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facial Security Passes Table -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b flex justify-between items-center">
+                        <h4 class="font-semibold">Registered Facial Security Passes</h4>
+                        <div class="text-sm text-gray-500">
+                            Showing <span id="facialShowingCount">0</span> of <span id="facialTotalCount">0</span> passes
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">User</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Registered</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Used</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Device</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Failed Attempts</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="facialSecurityBody" class="divide-y">
+                                <tr>
+                                    <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                                        <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                                        <p>Loading facial security data...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="p-4 border-t flex justify-between items-center">
+                        <button onclick="prevFacialPage()" id="facialPrevPageBtn" class="px-4 py-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50" disabled>
+                            <i class="fas fa-chevron-left mr-2"></i>Previous
+                        </button>
+                        <span class="text-gray-600">Page <span id="facialCurrentPage">1</span> of <span id="facialTotalPages">1</span></span>
+                        <button onclick="nextFacialPage()" id="facialNextPageBtn" class="px-4 py-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50" disabled>
+                            Next<i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facial Pass Detail Modal -->
+            <div id="facialDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+                <div class="bg-white rounded-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                    <div class="p-6 border-b flex justify-between items-center sticky top-0 bg-white">
+                        <h3 class="text-xl font-bold text-gray-800">Facial Security Pass Details</h3>
+                        <button onclick="closeFacialModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <!-- User Info -->
+                        <div class="flex items-center mb-6">
+                            <div id="modalFacialImage" class="w-24 h-24 bg-gray-200 rounded-xl overflow-hidden mr-4">
+                                <!-- Facial image will be loaded here -->
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800" id="modalUserName">User Name</h4>
+                                <p class="text-gray-500" id="modalUserEmail">email@example.com</p>
+                                <span id="modalUserRole" class="px-2 py-1 bg-violet-100 text-violet-700 text-xs rounded-full">Role</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Status & Actions -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-gray-500 text-sm">Verification Status</p>
+                                <p id="modalStatus" class="text-lg font-semibold">Verified</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <p class="text-gray-500 text-sm">Failed Attempts</p>
+                                <p id="modalFailedAttempts" class="text-lg font-semibold">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Metadata -->
+                        <div class="space-y-4 mb-6">
+                            <h5 class="font-semibold text-gray-800">Registration Details</h5>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-500">Registered At</p>
+                                    <p id="modalRegisteredAt" class="font-medium">--</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">IP Address</p>
+                                    <p id="modalIpAddress" class="font-medium">--</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Device</p>
+                                    <p id="modalDevice" class="font-medium">--</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Last Used</p>
+                                    <p id="modalLastUsed" class="font-medium">--</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Flags -->
+                        <div class="bg-yellow-50 rounded-lg p-4 mb-6" id="modalSecurityFlags">
+                            <h5 class="font-semibold text-yellow-800 mb-2">Security Flags</h5>
+                            <div id="modalFlagsContent" class="text-sm text-yellow-700">
+                                No security flags
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="viewFacialImage()" class="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">
+                                <i class="fas fa-eye mr-2"></i>View Photo
+                            </button>
+                            <button onclick="verifyPass()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-check mr-2"></i>Verify
+                            </button>
+                            <button onclick="suspendPass()" class="px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition">
+                                <i class="fas fa-pause mr-2"></i>Suspend
+                            </button>
+                            <button onclick="rejectPass()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                                <i class="fas fa-times mr-2"></i>Reject
+                            </button>
+                            <button onclick="deletePass()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
+                                <i class="fas fa-trash mr-2"></i>Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Management Section -->
+            <div id="contentTeam" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">
+                            <i class="fas fa-user-tie text-violet-600 mr-3"></i>
+                            Team Management
+                        </h3>
+                        <p class="text-gray-500 text-sm">Easily update team member photos and information</p>
+                    </div>
+                    <button onclick="saveTeamChanges()" class="bg-violet-600 text-white px-6 py-2 rounded-lg hover:bg-violet-700 transition">
+                        <i class="fas fa-save mr-2"></i>Save All Changes
+                    </button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded-r-lg">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-semibold text-blue-800">How to update team photos:</h4>
+                            <ol class="text-blue-700 text-sm mt-2 list-decimal list-inside space-y-1">
+                                <li>Click on a team member's photo to upload a new image</li>
+                                <li>Edit the name, role, and bio directly in the fields</li>
+                                <li>Click "Save All Changes" to update the About page</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Members Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Team Member 1 - Founder/CEO -->
+                    <div class="bg-white rounded-xl shadow-lg p-6" id="teamCard1">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="bg-violet-100 text-violet-600 px-3 py-1 rounded-full text-sm font-medium">Member #1</span>
+                            <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>Active</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <!-- Photo Upload -->
+                            <div class="relative group">
+                                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-violet-300 shadow-lg cursor-pointer" onclick="document.getElementById('teamPhoto1').click()">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+                                         alt="Team Member 1" 
+                                         class="w-full h-full object-cover"
+                                         id="teamImg1">
+                                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-full">
+                                        <i class="fas fa-camera text-white text-2xl"></i>
+                                    </div>
+                                </div>
+                                <input type="file" id="teamPhoto1" class="hidden" accept="image/*" onchange="previewTeamPhoto(1, this)">
+                                <button onclick="document.getElementById('teamPhoto1').click()" class="mt-2 text-sm text-violet-600 hover:underline block w-full text-center">
+                                    <i class="fas fa-upload mr-1"></i>Change Photo
+                                </button>
+                            </div>
+                            <!-- Info Fields -->
+                            <div class="flex-1 space-y-3 w-full">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="teamName1" value="Jeremiah Akpan" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Role/Position</label>
+                                    <input type="text" id="teamRole1" value="Founder & CEO" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Short Bio</label>
+                                    <textarea id="teamBio1" rows="2" 
+                                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500">Visionary leader driving global connections and empowering entrepreneurs worldwide.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo URL (or upload above)</label>
+                                    <input type="text" id="teamPhotoUrl1" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-violet-500 focus:border-violet-500 text-sm"
+                                           onchange="updateTeamPhotoFromUrl(1)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2 - Co-Founder -->
+                    <div class="bg-white rounded-xl shadow-lg p-6" id="teamCard2">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm font-medium">Member #2</span>
+                            <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>Active</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <!-- Photo Upload -->
+                            <div class="relative group">
+                                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-pink-300 shadow-lg cursor-pointer" onclick="document.getElementById('teamPhoto2').click()">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" 
+                                         alt="Team Member 2" 
+                                         class="w-full h-full object-cover"
+                                         id="teamImg2">
+                                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-full">
+                                        <i class="fas fa-camera text-white text-2xl"></i>
+                                    </div>
+                                </div>
+                                <input type="file" id="teamPhoto2" class="hidden" accept="image/*" onchange="previewTeamPhoto(2, this)">
+                                <button onclick="document.getElementById('teamPhoto2').click()" class="mt-2 text-sm text-pink-600 hover:underline block w-full text-center">
+                                    <i class="fas fa-upload mr-1"></i>Change Photo
+                                </button>
+                            </div>
+                            <!-- Info Fields -->
+                            <div class="flex-1 space-y-3 w-full">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="teamName2" value="Team Member Name" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Role/Position</label>
+                                    <input type="text" id="teamRole2" value="Co-Founder" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Short Bio</label>
+                                    <textarea id="teamBio2" rows="2" 
+                                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500">Building bridges across cultures and creating opportunities for all.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo URL (or upload above)</label>
+                                    <input type="text" id="teamPhotoUrl2" value="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500 text-sm"
+                                           onchange="updateTeamPhotoFromUrl(2)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 - CTO -->
+                    <div class="bg-white rounded-xl shadow-lg p-6" id="teamCard3">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="bg-amber-100 text-amber-600 px-3 py-1 rounded-full text-sm font-medium">Member #3</span>
+                            <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>Active</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <!-- Photo Upload -->
+                            <div class="relative group">
+                                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-amber-300 shadow-lg cursor-pointer" onclick="document.getElementById('teamPhoto3').click()">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" 
+                                         alt="Team Member 3" 
+                                         class="w-full h-full object-cover"
+                                         id="teamImg3">
+                                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-full">
+                                        <i class="fas fa-camera text-white text-2xl"></i>
+                                    </div>
+                                </div>
+                                <input type="file" id="teamPhoto3" class="hidden" accept="image/*" onchange="previewTeamPhoto(3, this)">
+                                <button onclick="document.getElementById('teamPhoto3').click()" class="mt-2 text-sm text-amber-600 hover:underline block w-full text-center">
+                                    <i class="fas fa-upload mr-1"></i>Change Photo
+                                </button>
+                            </div>
+                            <!-- Info Fields -->
+                            <div class="flex-1 space-y-3 w-full">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="teamName3" value="Team Member Name" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Role/Position</label>
+                                    <input type="text" id="teamRole3" value="Chief Technology Officer" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Short Bio</label>
+                                    <textarea id="teamBio3" rows="2" 
+                                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500">Tech wizard bringing innovative solutions and seamless experiences.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo URL (or upload above)</label>
+                                    <input type="text" id="teamPhotoUrl3" value="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm"
+                                           onchange="updateTeamPhotoFromUrl(3)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 4 - Marketing Director -->
+                    <div class="bg-white rounded-xl shadow-lg p-6" id="teamCard4">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium">Member #4</span>
+                            <span class="text-green-500 text-sm"><i class="fas fa-check-circle mr-1"></i>Active</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                            <!-- Photo Upload -->
+                            <div class="relative group">
+                                <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-green-300 shadow-lg cursor-pointer" onclick="document.getElementById('teamPhoto4').click()">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" 
+                                         alt="Team Member 4" 
+                                         class="w-full h-full object-cover"
+                                         id="teamImg4">
+                                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-full">
+                                        <i class="fas fa-camera text-white text-2xl"></i>
+                                    </div>
+                                </div>
+                                <input type="file" id="teamPhoto4" class="hidden" accept="image/*" onchange="previewTeamPhoto(4, this)">
+                                <button onclick="document.getElementById('teamPhoto4').click()" class="mt-2 text-sm text-green-600 hover:underline block w-full text-center">
+                                    <i class="fas fa-upload mr-1"></i>Change Photo
+                                </button>
+                            </div>
+                            <!-- Info Fields -->
+                            <div class="flex-1 space-y-3 w-full">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="teamName4" value="Team Member Name" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Role/Position</label>
+                                    <input type="text" id="teamRole4" value="Marketing Director" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Short Bio</label>
+                                    <textarea id="teamBio4" rows="2" 
+                                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">Creative storyteller spreading the GlobsConnect message worldwide.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Photo URL (or upload above)</label>
+                                    <input type="text" id="teamPhotoUrl4" value="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" 
+                                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-sm"
+                                           onchange="updateTeamPhotoFromUrl(4)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="mt-6 bg-gray-50 rounded-xl p-6">
+                    <h4 class="font-semibold text-gray-800 mb-4"><i class="fas fa-magic text-violet-600 mr-2"></i>Quick Actions</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="resetTeamDefaults()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                            <i class="fas fa-undo mr-2"></i>Reset to Defaults
+                        </button>
+                        <button onclick="previewAboutPage()" class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition">
+                            <i class="fas fa-eye mr-2"></i>Preview About Page
+                        </button>
+                        <button onclick="exportTeamData()" class="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition">
+                            <i class="fas fa-download mr-2"></i>Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Save Status -->
+                <div id="teamSaveStatus" class="mt-4 hidden">
+                    <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded-r-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-green-700">Team information saved successfully!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="contentSettings" class="p-6 hidden">
+                <h3 class="text-lg font-semibold mb-6">Settings</h3>
+                
+                <!-- Team GlobsConnect Section -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                    <h4 class="font-medium text-gray-800 mb-4">
+                        <i class="fas fa-users text-violet-600 mr-2"></i>Team GlobsConnect
+                    </h4>
+                    <p class="text-gray-500 text-sm mb-6">Meet the amazing team behind GlobsConnect</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Team Member 1 - Founder/CEO -->
+                        <div class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-violet-200 shadow-lg">
+                                <!-- Replace src with actual team member photo -->
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" 
+                                     alt="Team Member" 
+                                     class="w-full h-full object-cover"
+                                     id="teamMember1Photo">
+                            </div>
+                            <h5 class="font-semibold text-gray-800" id="teamMember1Name">Jeremiah Akpan</h5>
+                            <p class="text-violet-600 text-sm" id="teamMember1Role">Founder & CEO</p>
+                            <p class="text-gray-500 text-xs mt-1" id="teamMember1Bio">Visionary leader driving global connections</p>
+                        </div>
+                        
+                        <!-- Team Member 2 -->
+                        <div class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-pink-200 shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face" 
+                                     alt="Team Member" 
+                                     class="w-full h-full object-cover"
+                                     id="teamMember2Photo">
+                            </div>
+                            <h5 class="font-semibold text-gray-800" id="teamMember2Name">Team Member</h5>
+                            <p class="text-pink-600 text-sm" id="teamMember2Role">Co-Founder</p>
+                            <p class="text-gray-500 text-xs mt-1" id="teamMember2Bio">Building bridges across cultures</p>
+                        </div>
+                        
+                        <!-- Team Member 3 -->
+                        <div class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-200 shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face" 
+                                     alt="Team Member" 
+                                     class="w-full h-full object-cover"
+                                     id="teamMember3Photo">
+                            </div>
+                            <h5 class="font-semibold text-gray-800" id="teamMember3Name">Team Member</h5>
+                            <p class="text-blue-600 text-sm" id="teamMember3Role">CTO</p>
+                            <p class="text-gray-500 text-xs mt-1" id="teamMember3Bio">Tech wizard & innovation expert</p>
+                        </div>
+                        
+                        <!-- Team Member 4 -->
+                        <div class="text-center">
+                            <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-green-200 shadow-lg">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face" 
+                                     alt="Team Member" 
+                                     class="w-full h-full object-cover"
+                                     id="teamMember4Photo">
+                            </div>
+                            <h5 class="font-semibold text-gray-800" id="teamMember4Name">Team Member</h5>
+                            <p class="text-green-600 text-sm" id="teamMember4Role">Marketing Lead</p>
+                            <p class="text-gray-500 text-xs mt-1" id="teamMember4Bio">Creative storyteller & brand builder</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Add More Team Members Info -->
+                    <div class="mt-6 p-4 bg-violet-50 rounded-lg">
+                        <p class="text-sm text-violet-700">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            <strong>To update team photos:</strong> Replace the image URLs in the HTML file with your actual team photos. 
+                            You can upload photos to a service like Imgur or Cloudinary and use those URLs.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Change Password Section -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium text-gray-800 mb-4">
+                                <i class="fas fa-lock text-violet-600 mr-2"></i>Change Password
+                            </h4>
+                            <form id="changePasswordForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">Current Password</label>
+                                    <input type="password" id="currentPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">New Password</label>
+                                    <input type="password" id="newPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                                </div>
+                                <button type="submit" class="bg-violet-600 text-white px-6 py-2 rounded-lg hover:bg-violet-700 transition">
+                                    Update Password
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treasure Game Section -->
+            <div id="contentTreasureGame" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-semibold flex items-center">
+                            <i class="fas fa-coins text-amber-500 mr-2"></i>
+                            Hidden Treasure Game Management
+                        </h3>
+                        <p class="text-gray-500 text-sm">Manage prizes, players, and weekly draws</p>
+                    </div>
+                    <a href="treasure-game.html" target="_blank" class="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition flex items-center">
+                        <i class="fas fa-external-link-alt mr-2"></i> View Game Page
+                    </a>
+                </div>
+
+                <!-- Game Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-amber-100 text-sm">Total Players</p>
+                                <h4 id="gameTotalPlayers" class="text-3xl font-bold">0</h4>
+                            </div>
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-green-100 text-sm">Active This Week</p>
+                                <h4 id="gameActivePlayers" class="text-3xl font-bold">0</h4>
+                            </div>
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-fire text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-purple-100 text-sm">Coins in Circulation</p>
+                                <h4 id="gameCoinsCirculation" class="text-3xl font-bold">0</h4>
+                            </div>
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-coins text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100 text-sm">Draw Participants</p>
+                                <h4 id="gameDrawParticipants" class="text-3xl font-bold">0</h4>
+                            </div>
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-ticket-alt text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Weekly Draw Management -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h4 class="font-semibold mb-4 flex items-center">
+                            <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+                            Current Weekly Draw
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-amber-50 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">Week Number:</span>
+                                    <span id="gameWeekNumber" class="font-bold">--</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">Current Prize:</span>
+                                    <span id="gameCurrentPrize" class="font-bold text-green-600">€0</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-600">Participants:</span>
+                                    <span id="gameCurrentParticipants" class="font-bold">0</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span id="gameDrawStatus" class="px-2 py-1 bg-green-100 text-green-700 rounded text-sm">Active</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-t pt-4">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Set Prize Amount (€)</label>
+                                <div class="flex space-x-2">
+                                    <input type="number" id="newPrizeAmount" placeholder="50" 
+                                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amber-500">
+                                    <button onclick="updatePrizeAmount()" 
+                                        class="bg-amber-500 text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition">
+                                        Update Prize
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button onclick="selectDrawWinner()" id="selectWinnerBtn"
+                                class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                                <i class="fas fa-random mr-2"></i> Select Random Winner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Settings -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h4 class="font-semibold mb-4 flex items-center">
+                            <i class="fas fa-cog text-gray-500 mr-2"></i>
+                            Game Settings
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Daily Base Coins</label>
+                                <input type="number" id="settingDailyCoins" placeholder="10" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Min Coins to Enter Draw</label>
+                                <input type="number" id="settingMinCoins" placeholder="100" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Coins Per Draw Entry</label>
+                                <input type="number" id="settingCoinsPerEntry" placeholder="50" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-violet-500">
+                            </div>
+                            <button onclick="saveGameSettings()" 
+                                class="w-full bg-violet-600 text-white py-2 rounded-lg hover:bg-violet-700 transition">
+                                <i class="fas fa-save mr-2"></i> Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Hidden Treasure -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+                    <h4 class="font-semibold mb-4 flex items-center">
+                        <i class="fas fa-gem text-amber-500 mr-2"></i>
+                        Create Hidden Treasure
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Location/Page</label>
+                            <select id="treasureLocation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amber-500">
+                                <option value="homepage">Homepage</option>
+                                <option value="products">Products Page</option>
+                                <option value="categories">Categories</option>
+                                <option value="fashion">Fashion Section</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="food">Food Section</option>
+                                <option value="services">Services</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Coin Value</label>
+                            <input type="number" id="treasureCoinValue" placeholder="25" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Max Claims</label>
+                            <input type="number" id="treasureMaxClaims" placeholder="10" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="createTreasure()" 
+                                class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-2 rounded-lg hover:opacity-90 transition">
+                                <i class="fas fa-plus mr-2"></i> Create Treasure
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Players Table -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+                    <h4 class="font-semibold mb-4 flex items-center">
+                        <i class="fas fa-medal text-yellow-500 mr-2"></i>
+                        Top 10 Players
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rank</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nickname</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Coins</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Streak</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Treasures</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gamePlayersTable" class="divide-y divide-gray-200">
+                                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">Loading players...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Active Treasures -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mt-6">
+                    <h4 class="font-semibold mb-4 flex items-center">
+                        <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                        Active Treasures
+                    </h4>
+                    <div id="activeTreasuresList" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <p class="text-gray-500 col-span-3 text-center py-4">Loading treasures...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Configuration - Update this when deploying
+        const API_URL = 'http://localhost:5001/api';
+        
+        // DOM Elements
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const loginErrorText = document.getElementById('loginErrorText');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const loginSpinner = document.getElementById('loginSpinner');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('adminToken');
+            if (token) {
+                verifyToken(token);
+            } else {
+                loginSection.style.display = 'flex';
+            }
+            
+            // Set current date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
+        });
+
+        // Verify token
+        async function verifyToken(token) {
+            try {
+                const response = await fetch(`${API_URL}/auth/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.data.role === 'admin') {
+                        showDashboard(data.data);
+                    } else {
+                        localStorage.removeItem('adminToken');
+                        loginSection.style.display = 'flex';
+                        showError('You do not have admin privileges');
+                    }
+                } else {
+                    localStorage.removeItem('adminToken');
+                    loginSection.style.display = 'flex';
+                }
+            } catch (error) {
+                loginSection.style.display = 'flex';
+            }
+        }
+
+        // Login form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            loginBtnText.textContent = 'Logging in...';
+            loginSpinner.classList.remove('hidden');
+            loginBtn.disabled = true;
+            loginError.classList.add('hidden');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                console.log('Login response:', data); // Debug log
+                
+                if (response.ok && data.success) {
+                    if (data.data.role === 'admin') {
+                        localStorage.setItem('adminToken', data.data.token);
+                        showDashboard(data.data);
+                    } else {
+                        showError('You do not have admin privileges');
+                    }
+                } else {
+                    showError(data.message || 'Invalid credentials');
+                }
+            } catch (error) {
+                showError('Server error. Please make sure the backend server is running.');
+            } finally {
+                loginBtnText.textContent = 'Login to Dashboard';
+                loginSpinner.classList.add('hidden');
+                loginBtn.disabled = false;
+            }
+        });
+
+        // Show error message
+        function showError(message) {
+            loginErrorText.textContent = message;
+            loginError.classList.remove('hidden');
+        }
+
+        // Show dashboard
+        function showDashboard(user) {
+            loginSection.style.display = 'none';
+            dashboardSection.style.display = 'block';
+            document.getElementById('adminName').textContent = `${user.firstName} ${user.lastName}`;
+            loadDashboardData();
+        }
+
+        // Logout
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('adminToken');
+            dashboardSection.style.display = 'none';
+            loginSection.style.display = 'flex';
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // Navigation
+        document.querySelectorAll('.sidebar-link, [data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const section = e.currentTarget.dataset.section;
+                if (section) {
+                    e.preventDefault();
+                    navigateTo(section);
+                }
+            });
+        });
+
+        function navigateTo(section) {
+            // Hide all content sections
+            document.querySelectorAll('[id^="content"]').forEach(el => el.classList.add('hidden'));
+            
+            // Convert section name to content ID (handle hyphenated names)
+            let contentId = 'content';
+            if (section === 'treasure-game') {
+                contentId = 'contentTreasureGame';
+            } else if (section === 'facial-security') {
+                contentId = 'contentFacialSecurity';
+            } else if (section === 'team') {
+                contentId = 'contentTeam';
+            } else {
+                contentId = `content${section.charAt(0).toUpperCase() + section.slice(1)}`;
+            }
+            
+            const contentEl = document.getElementById(contentId);
+            if (contentEl) {
+                contentEl.classList.remove('hidden');
+            }
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`[data-section="${section}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            
+            // Update page title
+            const titles = {
+                dashboard: 'Dashboard Overview',
+                products: 'Product Management',
+                orders: 'Order Management',
+                users: 'User Management',
+                vendors: 'Vendor Management',
+                categories: 'Categories',
+                locations: 'Login Locations & Security',
+                'facial-security': 'Facial Security Management',
+                'treasure-game': 'Treasure Game Management',
+                'team': 'Team Management',
+                settings: 'Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[section] || section;
+            
+            // Load section data
+            loadSectionData(section);
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('statSales').textContent = `€${data.data.totalRevenue || 0}`;
+                    document.getElementById('statOrders').textContent = data.data.ordersCount || 0;
+                    document.getElementById('statUsers').textContent = data.data.usersCount || 0;
+                    document.getElementById('statProducts').textContent = data.data.productsCount || 0;
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Load section data
+        async function loadSectionData(section) {
+            const token = localStorage.getItem('adminToken');
+            
+            switch(section) {
+                case 'users':
+                    loadUsers(token);
+                    break;
+                case 'products':
+                    loadProducts(token);
+                    break;
+                case 'orders':
+                    loadOrders(token);
+                    break;
+                case 'vendors':
+                    loadVendors(token);
+                    break;
+                case 'categories':
+                    loadCategories(token);
+                    break;
+                case 'locations':
+                    loadLoginLocations(1);
+                    break;
+                case 'facial-security':
+                    loadFacialSecurityData(1);
+                    break;
+                case 'treasure-game':
+                    loadGameData();
+                    break;
+                case 'team':
+                    loadTeamData();
+                    break;
+            }
+        }
+
+        // Load Users
+        async function loadUsers(token) {
+            try {
+                const response = await fetch(`${API_URL}/admin/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const tbody = document.getElementById('usersTable');
+                    
+                    if (data.data.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-users text-4xl mb-2"></i>
+                                    <p>No users found</p>
+                                </td>
+                            </tr>`;
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.data.map(user => `
+                        <tr class="table-row border-b">
+                            <td class="py-3 px-2">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-violet-100 rounded-full flex items-center justify-center mr-2">
+                                        <span class="text-violet-600 font-medium">${user.firstName[0]}${user.lastName[0]}</span>
+                                    </div>
+                                    <span>${user.firstName} ${user.lastName}</span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-2">${user.email}</td>
+                            <td class="py-3 px-2">
+                                <span class="px-2 py-1 text-xs rounded-full ${getRoleClass(user.role)}">${user.role}</span>
+                            </td>
+                            <td class="py-3 px-2">${new Date(user.createdAt).toLocaleDateString()}</td>
+                            <td class="py-3 px-2">
+                                <span class="px-2 py-1 text-xs rounded-full ${user.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                    ${user.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                            </td>
+                            <td class="py-3 px-2">
+                                <button onclick="editUserRole('${user._id}')" class="text-violet-600 hover:text-violet-800 mr-2">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        // Load Vendors
+        async function loadVendors(token) {
+            try {
+                const response = await fetch(`${API_URL}/admin/users?role=vendor`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const vendors = data.data.filter(u => u.role === 'vendor');
+                    const tbody = document.getElementById('vendorsTable');
+                    
+                    if (vendors.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-store text-4xl mb-2"></i>
+                                    <p>No vendors found</p>
+                                </td>
+                            </tr>`;
+                        return;
+                    }
+                    
+                    tbody.innerHTML = vendors.map(vendor => `
+                        <tr class="table-row border-b">
+                            <td class="py-3 px-2">${vendor.businessName || 'N/A'}</td>
+                            <td class="py-3 px-2">${vendor.firstName} ${vendor.lastName}</td>
+                            <td class="py-3 px-2">0</td>
+                            <td class="py-3 px-2">€0</td>
+                            <td class="py-3 px-2">
+                                <span class="px-2 py-1 text-xs rounded-full ${getVendorStatusClass(vendor.vendorStatus)}">
+                                    ${vendor.vendorStatus || 'pending'}
+                                </span>
+                            </td>
+                            <td class="py-3 px-2">
+                                ${vendor.vendorStatus === 'pending' ? `
+                                    <button onclick="updateVendorStatus('${vendor._id}', 'approved')" class="text-green-600 hover:text-green-800 mr-2" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button onclick="updateVendorStatus('${vendor._id}', 'rejected')" class="text-red-600 hover:text-red-800" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                ` : ''}
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading vendors:', error);
+            }
+        }
+
+        // Load Products
+        async function loadProducts(token) {
+            try {
+                const response = await fetch(`${API_URL}/products`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const tbody = document.getElementById('productsTable');
+                    
+                    if (!data.data || data.data.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-box text-4xl mb-2"></i>
+                                    <p>No products found</p>
+                                </td>
+                            </tr>`;
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.data.map(product => `
+                        <tr class="table-row border-b">
+                            <td class="py-3 px-2">
+                                <img src="${product.images[0] || 'https://via.placeholder.com/50'}" class="w-10 h-10 object-cover rounded" alt="${product.name}">
+                            </td>
+                            <td class="py-3 px-2">${product.name}</td>
+                            <td class="py-3 px-2">${product.category?.name || 'N/A'}</td>
+                            <td class="py-3 px-2">€${product.price}</td>
+                            <td class="py-3 px-2">${product.stockQuantity}</td>
+                            <td class="py-3 px-2">
+                                <span class="px-2 py-1 text-xs rounded-full ${product.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                    ${product.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                            </td>
+                            <td class="py-3 px-2">
+                                <button onclick="deleteProduct('${product._id}')" class="text-red-600 hover:text-red-800">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        // Load Orders
+        async function loadOrders(token) {
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const tbody = document.getElementById('ordersTable');
+                    
+                    if (!data.data || data.data.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="7" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-shopping-cart text-4xl mb-2"></i>
+                                    <p>No orders found</p>
+                                </td>
+                            </tr>`;
+                        return;
+                    }
+                    
+                    tbody.innerHTML = data.data.map(order => `
+                        <tr class="table-row border-b">
+                            <td class="py-3 px-2">#${order.orderNumber}</td>
+                            <td class="py-3 px-2">${order.customer?.firstName || 'N/A'} ${order.customer?.lastName || ''}</td>
+                            <td class="py-3 px-2">${order.items?.length || 0}</td>
+                            <td class="py-3 px-2">€${order.totalAmount}</td>
+                            <td class="py-3 px-2">${new Date(order.createdAt).toLocaleDateString()}</td>
+                            <td class="py-3 px-2">
+                                <span class="px-2 py-1 text-xs rounded-full ${getOrderStatusClass(order.orderStatus)}">
+                                    ${order.orderStatus}
+                                </span>
+                            </td>
+                            <td class="py-3 px-2">
+                                <button onclick="viewOrder('${order._id}')" class="text-violet-600 hover:text-violet-800">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        // Load Categories
+        async function loadCategories(token) {
+            try {
+                const response = await fetch(`${API_URL}/categories`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const grid = document.getElementById('categoriesGrid');
+                    
+                    if (!data.data || data.data.length === 0) {
+                        grid.innerHTML = `
+                            <div class="bg-white rounded-xl shadow-sm p-4 text-center text-gray-400">
+                                <i class="fas fa-tags text-4xl mb-2"></i>
+                                <p>No categories found</p>
+                            </div>`;
+                        return;
+                    }
+                    
+                    grid.innerHTML = data.data.map(cat => `
+                        <div class="bg-white rounded-xl shadow-sm p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${cat.color}20">
+                                    <i class="fas ${cat.icon}" style="color: ${cat.color}"></i>
+                                </div>
+                                <span class="px-2 py-1 text-xs rounded-full ${cat.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                                    ${cat.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                            </div>
+                            <h4 class="font-semibold text-gray-800">${cat.name}</h4>
+                            <p class="text-sm text-gray-500 mt-1">${cat.subcategories?.length || 0} subcategories</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Helper functions for status classes
+        function getRoleClass(role) {
+            const classes = {
+                admin: 'bg-red-100 text-red-700',
+                vendor: 'bg-blue-100 text-blue-700',
+                customer: 'bg-gray-100 text-gray-700'
+            };
+            return classes[role] || classes.customer;
+        }
+
+        function getVendorStatusClass(status) {
+            const classes = {
+                pending: 'bg-yellow-100 text-yellow-700',
+                approved: 'bg-green-100 text-green-700',
+                rejected: 'bg-red-100 text-red-700',
+                suspended: 'bg-gray-100 text-gray-700'
+            };
+            return classes[status] || classes.pending;
+        }
+
+        function getOrderStatusClass(status) {
+            const classes = {
+                pending: 'bg-yellow-100 text-yellow-700',
+                processing: 'bg-blue-100 text-blue-700',
+                shipped: 'bg-purple-100 text-purple-700',
+                delivered: 'bg-green-100 text-green-700',
+                cancelled: 'bg-red-100 text-red-700'
+            };
+            return classes[status] || classes.pending;
+        }
+
+        // Update vendor status
+        async function updateVendorStatus(vendorId, status) {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/vendors/${vendorId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    alert(`Vendor ${status} successfully!`);
+                    loadVendors(token);
+                } else {
+                    alert('Error updating vendor status');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error updating vendor status');
+            }
+        }
+
+        // Delete product
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    alert('Product deleted successfully!');
+                    loadProducts(token);
+                } else {
+                    alert('Error deleting product');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error deleting product');
+            }
+        }
+
+        // Placeholder functions
+        function showAddProductModal() {
+            alert('Product creation form coming soon! For now, vendors can add products from their dashboard.');
+        }
+
+        function showAddCategoryModal() {
+            alert('Category creation via API. Categories are seeded from the database.');
+        }
+
+        function editUserRole(userId) {
+            alert('User role editing coming soon!');
+        }
+
+        function viewOrder(orderId) {
+            alert('Order details view coming soon!');
+        }
+
+        // Change Password Handler
+        document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('New password must be at least 6 characters');
+                return;
+            }
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/change-password`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ currentPassword, newPassword })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    alert('Password changed successfully! Please login again with your new password.');
+                    // Clear form
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    // Logout user
+                    localStorage.removeItem('adminToken');
+                    dashboardSection.style.display = 'none';
+                    loginSection.style.display = 'flex';
+                } else {
+                    alert(data.message || 'Error changing password. Please check your current password.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error. Please try again.');
+            }
+        });
+
+        // ============================================
+        // LOGIN LOCATIONS & VPN TRACKING FUNCTIONS
+        // ============================================
+        
+        let locationCurrentPage = 1;
+        let locationTotalPages = 1;
+        let locationData = [];
+
+        // Load login locations
+        async function loadLoginLocations(page = 1) {
+            const token = localStorage.getItem('adminToken');
+            if (!token) return;
+
+            try {
+                const status = document.getElementById('filterStatus')?.value || '';
+                const isVpn = document.getElementById('filterVpn')?.value || '';
+                const country = document.getElementById('filterCountry')?.value || '';
+                const startDate = document.getElementById('filterStartDate')?.value || '';
+
+                let url = `${API_URL}/admin/login-locations?page=${page}&limit=20`;
+                if (status) url += `&status=${status}`;
+                if (isVpn) url += `&isVpn=${isVpn}`;
+                if (country) url += `&country=${country}`;
+                if (startDate) url += `&startDate=${startDate}`;
+
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    locationData = data.data;
+                    locationCurrentPage = data.pagination.page;
+                    locationTotalPages = data.pagination.pages;
+                    
+                    renderLoginHistory(data.data);
+                    updateLocationPagination(data.pagination);
+                    loadLocationStats();
+                    loadMapData();
+                }
+            } catch (error) {
+                console.error('Error loading login locations:', error);
+            }
+        }
+
+        // Load location statistics
+        async function loadLocationStats() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/live-map-data`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('statTotalLogins').textContent = data.data.stats.totalLogins.toLocaleString();
+                    document.getElementById('statActiveSessions').textContent = data.data.stats.activeNow.toLocaleString();
+                    document.getElementById('statVpnDetected').textContent = data.data.stats.vpnDetected.toLocaleString();
+                    document.getElementById('statCountries').textContent = data.data.stats.uniqueCountries.toLocaleString();
+
+                    // Show suspicious alert if VPN detected
+                    if (data.data.stats.vpnDetected > 0) {
+                        document.getElementById('suspiciousAlert').classList.remove('hidden');
+                        document.getElementById('suspiciousCount').textContent = `${data.data.stats.vpnDetected} VPN/Proxy connections detected`;
+                    }
+
+                    // Populate country filter
+                    const countrySelect = document.getElementById('filterCountry');
+                    if (countrySelect && data.data.countries) {
+                        const currentValue = countrySelect.value;
+                        countrySelect.innerHTML = '<option value="">All Countries</option>';
+                        data.data.countries.forEach(c => {
+                            countrySelect.innerHTML += `<option value="${c._id}">${c.country || c._id} (${c.count})</option>`;
+                        });
+                        countrySelect.value = currentValue;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load map data
+        async function loadMapData() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/live-map-data`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderMapPoints(data.data.locations);
+                    document.getElementById('mapLastUpdate').textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+                }
+            } catch (error) {
+                console.error('Error loading map data:', error);
+            }
+        }
+
+        // Render map points
+        function renderMapPoints(locations) {
+            const container = document.getElementById('mapPoints');
+            if (!container) return;
+            
+            container.innerHTML = '';
+
+            locations.forEach((loc, index) => {
+                if (!loc.location.lat || !loc.location.lng) return;
+
+                // Convert lat/lng to SVG coordinates (simplified)
+                const x = ((loc.location.lng + 180) / 360) * 100;
+                const y = ((90 - loc.location.lat) / 180) * 100;
+
+                const color = loc.isVpn ? '#ef4444' : (loc.type === 'vendor' ? '#4ade80' : '#60a5fa');
+                
+                const point = document.createElement('div');
+                point.className = 'absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group';
+                point.style.left = `${x}%`;
+                point.style.top = `${y}%`;
+                point.innerHTML = `
+                    <div class="w-3 h-3 rounded-full animate-pulse" style="background: ${color}; box-shadow: 0 0 10px ${color}"></div>
+                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block z-50">
+                        <div class="bg-white rounded-lg shadow-lg p-2 text-xs whitespace-nowrap">
+                            <p class="font-semibold text-gray-800">${loc.name}</p>
+                            <p class="text-gray-500">${loc.location.city}, ${loc.location.country}</p>
+                            ${loc.isVpn ? '<p class="text-red-500 font-semibold">⚠️ VPN Detected</p>' : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(point);
+            });
+        }
+
+        // Render login history table
+        function renderLoginHistory(logins) {
+            const tbody = document.getElementById('loginHistoryBody');
+            if (!tbody) return;
+            
+            if (!logins || logins.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                            <i class="fas fa-history text-4xl mb-2"></i>
+                            <p>No login records found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = logins.map(login => {
+                const user = login.user || {};
+                const security = login.security || {};
+                const location = login.location || {};
+                const device = login.device || {};
+
+                const statusColors = {
+                    success: 'bg-green-100 text-green-700',
+                    failed: 'bg-red-100 text-red-700',
+                    blocked: 'bg-gray-100 text-gray-700'
+                };
+
+                const securityBadges = [];
+                if (security.isVpn) securityBadges.push('<span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">VPN</span>');
+                if (security.isProxy) securityBadges.push('<span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">Proxy</span>');
+                if (security.isTor) securityBadges.push('<span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Tor</span>');
+                if (security.blocked) securityBadges.push('<span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">Blocked</span>');
+                if (securityBadges.length === 0) securityBadges.push('<span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Clean</span>');
+
+                const flagEmoji = getCountryFlag(location.countryCode);
+
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-3">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-violet-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-${user.role === 'vendor' ? 'store' : 'user'} text-violet-600 text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">${user.firstName || 'Unknown'} ${user.lastName || ''}</p>
+                                    <p class="text-xs text-gray-500">${user.email || ''}</p>
+                                    <span class="text-xs px-2 py-0.5 bg-violet-100 text-violet-700 rounded">${user.role || 'user'}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center">
+                                <span class="text-xl mr-2">${flagEmoji}</span>
+                                <div>
+                                    <p class="font-medium text-gray-800">${location.city || 'Unknown'}</p>
+                                    <p class="text-xs text-gray-500">${location.country || ''}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <p class="font-mono text-sm text-gray-700">${login.ip}</p>
+                            <p class="text-xs text-gray-500">${location.isp || ''}</p>
+                        </td>
+                        <td class="px-4 py-3">
+                            <p class="text-sm text-gray-700">${device.browser || 'Unknown'}</p>
+                            <p class="text-xs text-gray-500">${device.os || ''} • ${device.device || ''}</p>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex flex-wrap gap-1">
+                                ${securityBadges.join('')}
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 rounded text-xs ${statusColors[login.status] || 'bg-gray-100'}">${login.status}</span>
+                            ${login.isActive ? '<span class="ml-1 w-2 h-2 bg-green-500 rounded-full inline-block animate-pulse"></span>' : ''}
+                        </td>
+                        <td class="px-4 py-3">
+                            <p class="text-sm text-gray-700">${new Date(login.loginAt).toLocaleDateString()}</p>
+                            <p class="text-xs text-gray-500">${new Date(login.loginAt).toLocaleTimeString()}</p>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex space-x-1">
+                                ${!security.blocked ? `
+                                    <button onclick="blockIp('${login.ip}')" class="p-2 text-red-600 hover:bg-red-50 rounded" title="Block IP">
+                                        <i class="fas fa-ban"></i>
+                                    </button>
+                                ` : `
+                                    <button onclick="unblockIp('${login.ip}')" class="p-2 text-green-600 hover:bg-green-50 rounded" title="Unblock IP">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                `}
+                                ${login.isActive ? `
+                                    <button onclick="endSession('${login.sessionId}')" class="p-2 text-orange-600 hover:bg-orange-50 rounded" title="End Session">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="viewUserHistory('${login.user?._id}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded" title="View History">
+                                    <i class="fas fa-history"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('showingCount').textContent = logins.length;
+        }
+
+        // Get country flag emoji
+        function getCountryFlag(countryCode) {
+            if (!countryCode || countryCode === 'XX' || countryCode === 'LO') return '🌍';
+            const codePoints = countryCode.toUpperCase().split('').map(char => 127397 + char.charCodeAt());
+            return String.fromCodePoint(...codePoints);
+        }
+
+        // Update pagination
+        function updateLocationPagination(pagination) {
+            document.getElementById('currentPage').textContent = pagination.page;
+            document.getElementById('totalPages').textContent = pagination.pages;
+            document.getElementById('totalCount').textContent = pagination.total;
+
+            document.getElementById('prevPageBtn').disabled = pagination.page <= 1;
+            document.getElementById('nextPageBtn').disabled = pagination.page >= pagination.pages;
+        }
+
+        function prevLocationPage() {
+            if (locationCurrentPage > 1) {
+                loadLoginLocations(locationCurrentPage - 1);
+            }
+        }
+
+        function nextLocationPage() {
+            if (locationCurrentPage < locationTotalPages) {
+                loadLoginLocations(locationCurrentPage + 1);
+            }
+        }
+
+        function applyLocationFilters() {
+            loadLoginLocations(1);
+        }
+
+        // Block IP
+        async function blockIp(ip) {
+            if (!confirm(`Are you sure you want to block IP: ${ip}?`)) return;
+
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/block-ip`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ ip, reason: 'Blocked by admin' })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert(`IP ${ip} has been blocked`);
+                    loadLoginLocations(locationCurrentPage);
+                } else {
+                    alert(data.message || 'Error blocking IP');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        // Unblock IP
+        async function unblockIp(ip) {
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/unblock-ip`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ ip })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert(`IP ${ip} has been unblocked`);
+                    loadLoginLocations(locationCurrentPage);
+                } else {
+                    alert(data.message || 'Error unblocking IP');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        // End session
+        async function endSession(sessionId) {
+            if (!confirm('Are you sure you want to end this session?')) return;
+
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/end-session/${sessionId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert('Session ended successfully');
+                    loadLoginLocations(locationCurrentPage);
+                } else {
+                    alert(data.message || 'Error ending session');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        // View user login history
+        async function viewUserHistory(userId) {
+            if (!userId) return;
+            
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/login-locations/user/${userId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Login history for ${data.user?.firstName} ${data.user?.lastName}:\n\n` +
+                        data.data.slice(0, 10).map(l => 
+                            `${new Date(l.loginAt).toLocaleString()} - ${l.location?.city || 'Unknown'}, ${l.location?.country || ''} - ${l.status}${l.security?.isVpn ? ' (VPN)' : ''}`
+                        ).join('\n')
+                    );
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // View suspicious logins
+        async function viewSuspiciousLogins() {
+            document.getElementById('filterVpn').value = 'true';
+            applyLocationFilters();
+        }
+
+        // Export login data
+        function exportLoginData() {
+            if (!locationData || locationData.length === 0) {
+                alert('No data to export');
+                return;
+            }
+
+            const csv = [
+                ['User', 'Email', 'Role', 'City', 'Country', 'IP', 'Browser', 'OS', 'VPN', 'Status', 'Date'].join(','),
+                ...locationData.map(l => [
+                    `"${l.user?.firstName || ''} ${l.user?.lastName || ''}"`,
+                    l.user?.email || '',
+                    l.user?.role || '',
+                    l.location?.city || '',
+                    l.location?.country || '',
+                    l.ip,
+                    l.device?.browser || '',
+                    l.device?.os || '',
+                    l.security?.isVpn ? 'Yes' : 'No',
+                    l.status,
+                    new Date(l.loginAt).toISOString()
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `login-locations-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Auto-refresh map data every 30 seconds
+        setInterval(() => {
+            const activeSection = document.querySelector('.sidebar-link.active');
+            if (activeSection && activeSection.dataset.section === 'locations') {
+                loadMapData();
+            }
+        }, 30000);
+
+        // ===========================
+        // FACIAL SECURITY MANAGEMENT
+        // ===========================
+        let facialSecurityData = [];
+        let facialCurrentPage = 1;
+        let facialTotalPages = 1;
+        let currentFacialPassId = null;
+
+        // Load facial security data
+        async function loadFacialSecurityData(page = 1) {
+            const token = localStorage.getItem('adminToken');
+            const status = document.getElementById('facialFilterStatus')?.value || '';
+            const search = document.getElementById('facialSearchInput')?.value || '';
+            
+            try {
+                // Load stats
+                const statsResponse = await fetch(`${API_URL}/admin/facial-security/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const statsData = await statsResponse.json();
+                
+                if (statsData.success) {
+                    document.getElementById('statTotalPasses').textContent = statsData.data.total || 0;
+                    document.getElementById('statVerifiedPasses').textContent = statsData.data.verified || 0;
+                    document.getElementById('statPendingPasses').textContent = statsData.data.pending || 0;
+                    document.getElementById('statFlaggedPasses').textContent = (statsData.data.highRisk || 0) + (statsData.data.suspended || 0);
+                    
+                    // Show flagged alert if needed
+                    const flaggedCount = statsData.data.requiresReview || 0;
+                    if (flaggedCount > 0) {
+                        document.getElementById('facialFlaggedAlert').classList.remove('hidden');
+                        document.getElementById('facialFlaggedCount').textContent = `${flaggedCount} facial security passes require manual review`;
+                    } else {
+                        document.getElementById('facialFlaggedAlert').classList.add('hidden');
+                    }
+                }
+                
+                // Load passes list
+                let url = `${API_URL}/admin/facial-security?page=${page}&limit=20`;
+                if (status) url += `&status=${status}`;
+                if (search) url += `&search=${encodeURIComponent(search)}`;
+                
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    facialSecurityData = data.data.passes;
+                    facialCurrentPage = data.data.pagination.page;
+                    facialTotalPages = data.data.pagination.pages;
+                    
+                    renderFacialSecurityTable(facialSecurityData);
+                    updateFacialPagination();
+                    
+                    document.getElementById('facialShowingCount').textContent = facialSecurityData.length;
+                    document.getElementById('facialTotalCount').textContent = data.data.pagination.total;
+                }
+            } catch (error) {
+                console.error('Error loading facial security data:', error);
+            }
+        }
+
+        // Render facial security table
+        function renderFacialSecurityTable(passes) {
+            const tbody = document.getElementById('facialSecurityBody');
+            
+            if (!passes || passes.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                            <i class="fas fa-user-shield text-4xl mb-2"></i>
+                            <p>No facial security passes found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = passes.map(pass => {
+                const statusClass = {
+                    'verified': 'bg-green-100 text-green-700',
+                    'pending': 'bg-yellow-100 text-yellow-700',
+                    'suspended': 'bg-red-100 text-red-700',
+                    'rejected': 'bg-gray-100 text-gray-700'
+                }[pass.verificationStatus] || 'bg-gray-100 text-gray-700';
+                
+                const roleClass = pass.userId?.role === 'vendor' ? 'bg-purple-100 text-purple-700' : 
+                                  pass.userId?.role === 'admin' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700';
+                
+                return `
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-violet-100 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-violet-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">${pass.userId?.firstName || 'Unknown'} ${pass.userId?.lastName || ''}</p>
+                                    <p class="text-gray-500 text-xs">${pass.userId?.email || 'N/A'}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 ${roleClass} text-xs rounded-full capitalize">${pass.userId?.role || 'N/A'}</span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-1 ${statusClass} text-xs rounded-full capitalize">
+                                ${pass.verificationStatus}
+                            </span>
+                            ${pass.securityFlags?.isHighRisk ? '<i class="fas fa-exclamation-triangle text-red-500 ml-1" title="High Risk"></i>' : ''}
+                        </td>
+                        <td class="px-4 py-3 text-sm text-gray-600">
+                            ${pass.metadata?.capturedAt ? new Date(pass.metadata.capturedAt).toLocaleDateString() : 'N/A'}
+                        </td>
+                        <td class="px-4 py-3 text-sm text-gray-600">
+                            ${pass.lastUsed ? new Date(pass.lastUsed).toLocaleDateString() : 'Never'}
+                        </td>
+                        <td class="px-4 py-3 text-sm text-gray-600">
+                            <span title="${pass.metadata?.deviceInfo?.browser || ''} on ${pass.metadata?.deviceInfo?.os || ''}">
+                                <i class="fas ${pass.metadata?.deviceInfo?.device === 'Mobile' ? 'fa-mobile-alt' : 'fa-desktop'} mr-1"></i>
+                                ${pass.metadata?.deviceInfo?.browser || 'Unknown'}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="${pass.failedAttempts > 3 ? 'text-red-600 font-bold' : pass.failedAttempts > 0 ? 'text-yellow-600' : 'text-gray-600'}">
+                                ${pass.failedAttempts || 0}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex space-x-1">
+                                <button onclick="viewFacialPass('${pass._id}')" class="p-2 text-blue-600 hover:bg-blue-50 rounded" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                ${pass.verificationStatus !== 'verified' ? `
+                                    <button onclick="quickVerify('${pass._id}')" class="p-2 text-green-600 hover:bg-green-50 rounded" title="Verify">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="quickSuspend('${pass._id}')" class="p-2 text-yellow-600 hover:bg-yellow-50 rounded" title="Suspend">
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <button onclick="quickDelete('${pass._id}')" class="p-2 text-red-600 hover:bg-red-50 rounded" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Update facial pagination
+        function updateFacialPagination() {
+            document.getElementById('facialCurrentPage').textContent = facialCurrentPage;
+            document.getElementById('facialTotalPages').textContent = facialTotalPages;
+            document.getElementById('facialPrevPageBtn').disabled = facialCurrentPage <= 1;
+            document.getElementById('facialNextPageBtn').disabled = facialCurrentPage >= facialTotalPages;
+        }
+
+        function prevFacialPage() {
+            if (facialCurrentPage > 1) {
+                loadFacialSecurityData(facialCurrentPage - 1);
+            }
+        }
+
+        function nextFacialPage() {
+            if (facialCurrentPage < facialTotalPages) {
+                loadFacialSecurityData(facialCurrentPage + 1);
+            }
+        }
+
+        function applyFacialFilters() {
+            loadFacialSecurityData(1);
+        }
+
+        // View facial pass details
+        async function viewFacialPass(passId) {
+            currentFacialPassId = passId;
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/facial-security/${passId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const pass = data.data;
+                    
+                    // Populate modal
+                    document.getElementById('modalUserName').textContent = `${pass.userId?.firstName || ''} ${pass.userId?.lastName || ''}`;
+                    document.getElementById('modalUserEmail').textContent = pass.userId?.email || 'N/A';
+                    document.getElementById('modalUserRole').textContent = pass.userId?.role || 'N/A';
+                    document.getElementById('modalStatus').textContent = pass.verificationStatus;
+                    document.getElementById('modalFailedAttempts').textContent = pass.failedAttempts || 0;
+                    document.getElementById('modalRegisteredAt').textContent = pass.metadata?.capturedAt ? new Date(pass.metadata.capturedAt).toLocaleString() : 'N/A';
+                    document.getElementById('modalIpAddress').textContent = pass.metadata?.ipAddress || 'N/A';
+                    document.getElementById('modalDevice').textContent = `${pass.metadata?.deviceInfo?.browser || ''} on ${pass.metadata?.deviceInfo?.os || ''}`;
+                    document.getElementById('modalLastUsed').textContent = pass.lastUsed ? new Date(pass.lastUsed).toLocaleString() : 'Never';
+                    
+                    // Security flags
+                    const flagsContent = [];
+                    if (pass.securityFlags?.isHighRisk) flagsContent.push('⚠️ High Risk');
+                    if (pass.securityFlags?.requiresManualReview) flagsContent.push('👁️ Requires Manual Review');
+                    if (pass.securityFlags?.notes) flagsContent.push(`📝 ${pass.securityFlags.notes}`);
+                    document.getElementById('modalFlagsContent').innerHTML = flagsContent.length > 0 ? flagsContent.join('<br>') : 'No security flags';
+                    
+                    // Placeholder for facial image
+                    document.getElementById('modalFacialImage').innerHTML = `
+                        <div class="w-full h-full bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center">
+                            <i class="fas fa-user-shield text-3xl text-violet-400"></i>
+                        </div>
+                    `;
+                    
+                    // Show modal
+                    document.getElementById('facialDetailModal').classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error loading facial pass details');
+            }
+        }
+
+        function closeFacialModal() {
+            document.getElementById('facialDetailModal').classList.add('hidden');
+            currentFacialPassId = null;
+        }
+
+        // View actual facial image
+        async function viewFacialImage() {
+            if (!currentFacialPassId) return;
+            
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/facial-security/${currentFacialPassId}/image`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success && data.data.facialImage) {
+                    document.getElementById('modalFacialImage').innerHTML = `
+                        <img src="${data.data.facialImage}" alt="Facial Photo" class="w-full h-full object-cover">
+                    `;
+                } else {
+                    alert('Facial image not available');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error loading facial image');
+            }
+        }
+
+        // Quick actions
+        async function quickVerify(passId) {
+            if (!confirm('Verify this facial security pass?')) return;
+            await updatePassStatus(passId, 'verified');
+        }
+
+        async function quickSuspend(passId) {
+            if (!confirm('Suspend this facial security pass?')) return;
+            await updatePassStatus(passId, 'suspended');
+        }
+
+        async function quickDelete(passId) {
+            if (!confirm('Delete this facial security pass? This action cannot be undone.')) return;
+            
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/facial-security/${passId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Facial security pass deleted');
+                    loadFacialSecurityData(facialCurrentPage);
+                } else {
+                    alert(data.message || 'Error deleting pass');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        async function updatePassStatus(passId, status) {
+            const token = localStorage.getItem('adminToken');
+            try {
+                const response = await fetch(`${API_URL}/admin/facial-security/${passId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Pass status updated to ${status}`);
+                    loadFacialSecurityData(facialCurrentPage);
+                    closeFacialModal();
+                } else {
+                    alert(data.message || 'Error updating status');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        // Modal action buttons
+        function verifyPass() {
+            if (currentFacialPassId) quickVerify(currentFacialPassId);
+        }
+
+        function suspendPass() {
+            if (currentFacialPassId) quickSuspend(currentFacialPassId);
+        }
+
+        function rejectPass() {
+            if (currentFacialPassId && confirm('Reject this facial security pass?')) {
+                updatePassStatus(currentFacialPassId, 'rejected');
+            }
+        }
+
+        function deletePass() {
+            if (currentFacialPassId) quickDelete(currentFacialPassId);
+        }
+
+        // View flagged passes
+        function viewFlaggedPasses() {
+            document.getElementById('facialFilterStatus').value = 'suspended';
+            loadFacialSecurityData(1);
+        }
+
+        // Export facial data
+        function exportFacialData() {
+            if (!facialSecurityData || facialSecurityData.length === 0) {
+                alert('No data to export');
+                return;
+            }
+
+            const csv = [
+                ['User', 'Email', 'Role', 'Status', 'Registered', 'Last Used', 'Failed Attempts', 'Device', 'IP'].join(','),
+                ...facialSecurityData.map(p => [
+                    `"${p.userId?.firstName || ''} ${p.userId?.lastName || ''}"`,
+                    p.userId?.email || '',
+                    p.userId?.role || '',
+                    p.verificationStatus,
+                    p.metadata?.capturedAt ? new Date(p.metadata.capturedAt).toISOString() : '',
+                    p.lastUsed ? new Date(p.lastUsed).toISOString() : 'Never',
+                    p.failedAttempts || 0,
+                    `${p.metadata?.deviceInfo?.browser || ''} ${p.metadata?.deviceInfo?.os || ''}`,
+                    p.metadata?.ipAddress || ''
+                ].join(','))
+            ].join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `facial-security-passes-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Load facial security when section is active
+        const facialSecurityLink = document.querySelector('[data-section="facial-security"]');
+        if (facialSecurityLink) {
+            facialSecurityLink.addEventListener('click', () => {
+                setTimeout(() => loadFacialSecurityData(1), 100);
+            });
+        }
+
+        // ========================
+        // TEAM MANAGEMENT
+        // ========================
+        
+        // Load team data when section is active
+        const teamLink = document.querySelector('[data-section="team"]');
+        if (teamLink) {
+            teamLink.addEventListener('click', () => {
+                setTimeout(() => loadTeamData(), 100);
+            });
+        }
+
+        // Load team data from localStorage or defaults
+        function loadTeamData() {
+            const savedTeam = localStorage.getItem('globsconnect_team');
+            if (savedTeam) {
+                const teamData = JSON.parse(savedTeam);
+                for (let i = 1; i <= 4; i++) {
+                    if (teamData[i]) {
+                        document.getElementById(`teamName${i}`).value = teamData[i].name || '';
+                        document.getElementById(`teamRole${i}`).value = teamData[i].role || '';
+                        document.getElementById(`teamBio${i}`).value = teamData[i].bio || '';
+                        document.getElementById(`teamPhotoUrl${i}`).value = teamData[i].photoUrl || '';
+                        document.getElementById(`teamImg${i}`).src = teamData[i].photoUrl || '';
+                    }
+                }
+            }
+        }
+
+        // Preview photo when file is selected
+        function previewTeamPhoto(memberId, input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(`teamImg${memberId}`).src = e.target.result;
+                    document.getElementById(`teamPhotoUrl${memberId}`).value = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Update photo from URL input
+        function updateTeamPhotoFromUrl(memberId) {
+            const url = document.getElementById(`teamPhotoUrl${memberId}`).value;
+            if (url) {
+                document.getElementById(`teamImg${memberId}`).src = url;
+            }
+        }
+
+        // Save all team changes
+        async function saveTeamChanges() {
+            try {
+                const teamData = {};
+                for (let i = 1; i <= 4; i++) {
+                    const nameEl = document.getElementById(`teamName${i}`);
+                    const roleEl = document.getElementById(`teamRole${i}`);
+                    const bioEl = document.getElementById(`teamBio${i}`);
+                    const photoUrlEl = document.getElementById(`teamPhotoUrl${i}`);
+                    
+                    if (!nameEl || !roleEl || !bioEl || !photoUrlEl) {
+                        console.error(`Missing element for team member ${i}`);
+                        continue;
+                    }
+                    
+                    teamData[i] = {
+                        name: nameEl.value,
+                        role: roleEl.value,
+                        bio: bioEl.value,
+                        photoUrl: photoUrlEl.value
+                    };
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('globsconnect_team', JSON.stringify(teamData));
+                
+                // Show success alert immediately
+                alert('✅ Team information saved successfully! The About page will now show your updated team data.');
+                
+                // Show success message in UI
+                const statusDiv = document.getElementById('teamSaveStatus');
+                if (statusDiv) {
+                    statusDiv.classList.remove('hidden');
+                    statusDiv.innerHTML = `
+                        <div class="bg-green-100 border-l-4 border-green-500 p-4 rounded-r-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                <span class="text-green-700 font-semibold">Team information saved successfully! The About page will show updated data.</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Scroll to status message
+                    statusDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Hide after 5 seconds
+                    setTimeout(() => {
+                        statusDiv.classList.add('hidden');
+                    }, 5000);
+                }
+                
+                // Save to backend if available
+                try {
+                    await fetch('/api/admin/team', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+                        },
+                        body: JSON.stringify(teamData)
+                    });
+                } catch (error) {
+                    console.log('Backend save not available, using localStorage only');
+                }
+                
+                console.log('Team data saved:', teamData);
+            } catch (error) {
+                console.error('Error saving team data:', error);
+                alert('❌ Error saving team data. Please try again.');
+            }
+        }
+
+        // Reset to default values
+        function resetTeamDefaults() {
+            if (!confirm('Reset all team members to default values?')) return;
+            
+            const defaults = {
+                1: {
+                    name: 'Jeremiah Akpan',
+                    role: 'Founder & CEO',
+                    bio: 'Visionary leader driving global connections and empowering entrepreneurs worldwide.',
+                    photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face'
+                },
+                2: {
+                    name: 'Team Member Name',
+                    role: 'Co-Founder',
+                    bio: 'Building bridges across cultures and creating opportunities for all.',
+                    photoUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face'
+                },
+                3: {
+                    name: 'Team Member Name',
+                    role: 'Chief Technology Officer',
+                    bio: 'Tech wizard bringing innovative solutions and seamless experiences.',
+                    photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face'
+                },
+                4: {
+                    name: 'Team Member Name',
+                    role: 'Marketing Director',
+                    bio: 'Creative storyteller spreading the GlobsConnect message worldwide.',
+                    photoUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face'
+                }
+            };
+            
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`teamName${i}`).value = defaults[i].name;
+                document.getElementById(`teamRole${i}`).value = defaults[i].role;
+                document.getElementById(`teamBio${i}`).value = defaults[i].bio;
+                document.getElementById(`teamPhotoUrl${i}`).value = defaults[i].photoUrl;
+                document.getElementById(`teamImg${i}`).src = defaults[i].photoUrl;
+            }
+            
+            localStorage.removeItem('globsconnect_team');
+        }
+
+        // Preview About page
+        function previewAboutPage() {
+            window.open('/pages/about.html', '_blank');
+        }
+
+        // Export team data
+        function exportTeamData() {
+            const teamData = {};
+            for (let i = 1; i <= 4; i++) {
+                teamData[`member${i}`] = {
+                    name: document.getElementById(`teamName${i}`).value,
+                    role: document.getElementById(`teamRole${i}`).value,
+                    bio: document.getElementById(`teamBio${i}`).value,
+                    photoUrl: document.getElementById(`teamPhotoUrl${i}`).value
+                };
+            }
+            
+            const dataStr = JSON.stringify(teamData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'globsconnect_team_data.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ========================
+        // TREASURE GAME MANAGEMENT
+        // ========================
+        let gameData = {};
+        let currentDrawData = null;
+
+        // Load game data when section is active
+        const treasureGameLink = document.querySelector('[data-section="treasure-game"]');
+        if (treasureGameLink) {
+            treasureGameLink.addEventListener('click', () => {
+                setTimeout(() => loadGameData(), 100);
+            });
+        }
+
+        // Load all game data
+        async function loadGameData() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                // Load stats
+                const statsResponse = await fetch(`${API_URL}/admin/game/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const statsData = await statsResponse.json();
+                
+                if (statsData.success) {
+                    document.getElementById('gameTotalPlayers').textContent = statsData.data.totalPlayers || 0;
+                    document.getElementById('gameActivePlayers').textContent = statsData.data.activePlayers || 0;
+                    document.getElementById('gameCoinsCirculation').textContent = statsData.data.totalCoinsInCirculation || 0;
+                    document.getElementById('gameDrawParticipants').textContent = statsData.data.currentDrawParticipants || 0;
+                }
+
+                // Load current draw
+                await loadCurrentDraw();
+
+                // Load settings
+                await loadGameSettings();
+
+                // Load players
+                await loadGamePlayers();
+
+                // Load treasures
+                await loadActiveTreasures();
+
+            } catch (error) {
+                console.error('Error loading game data:', error);
+            }
+        }
+
+        // Load current draw
+        async function loadCurrentDraw() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/draws`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    currentDrawData = data.data[0];
+                    document.getElementById('gameWeekNumber').textContent = `Week ${currentDrawData.weekNumber}`;
+                    document.getElementById('gameCurrentPrize').textContent = `€${currentDrawData.prizeAmount || 0}`;
+                    document.getElementById('gameCurrentParticipants').textContent = currentDrawData.participants?.length || 0;
+                    
+                    const statusEl = document.getElementById('gameDrawStatus');
+                    statusEl.textContent = currentDrawData.status;
+                    statusEl.className = currentDrawData.status === 'active' 
+                        ? 'px-2 py-1 bg-green-100 text-green-700 rounded text-sm'
+                        : 'px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm';
+                    
+                    // Disable winner selection if not active or no participants
+                    const selectBtn = document.getElementById('selectWinnerBtn');
+                    if (currentDrawData.status !== 'active' || !currentDrawData.participants?.length) {
+                        selectBtn.disabled = true;
+                        selectBtn.classList.add('opacity-50');
+                    } else {
+                        selectBtn.disabled = false;
+                        selectBtn.classList.remove('opacity-50');
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading draw:', error);
+            }
+        }
+
+        // Load game settings
+        async function loadGameSettings() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/settings`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('settingDailyCoins').value = data.data.daily_base_coins || 10;
+                    document.getElementById('settingMinCoins').value = data.data.min_coins_to_enter_draw || 100;
+                    document.getElementById('settingCoinsPerEntry').value = data.data.coins_per_entry || 50;
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+        }
+
+        // Save game settings
+        async function saveGameSettings() {
+            const token = localStorage.getItem('adminToken');
+            
+            const settings = {
+                daily_base_coins: parseInt(document.getElementById('settingDailyCoins').value) || 10,
+                min_coins_to_enter_draw: parseInt(document.getElementById('settingMinCoins').value) || 100,
+                coins_per_entry: parseInt(document.getElementById('settingCoinsPerEntry').value) || 50
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/settings`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ settings })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Game settings saved successfully!');
+                } else {
+                    alert(data.message || 'Error saving settings');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                alert('Server error');
+            }
+        }
+
+        // Update prize amount
+        async function updatePrizeAmount() {
+            const prizeAmount = parseInt(document.getElementById('newPrizeAmount').value);
+            if (!prizeAmount || prizeAmount < 1) {
+                alert('Please enter a valid prize amount');
+                return;
+            }
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                // Create or update draw
+                const response = await fetch(`${API_URL}/admin/game/create-draw`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ prizeAmount })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Prize amount updated to €${prizeAmount}!`);
+                    document.getElementById('newPrizeAmount').value = '';
+                    await loadCurrentDraw();
+                } else {
+                    alert(data.message || 'Error updating prize');
+                }
+            } catch (error) {
+                console.error('Error updating prize:', error);
+                alert('Server error');
+            }
+        }
+
+        // Select draw winner
+        async function selectDrawWinner() {
+            if (!currentDrawData || currentDrawData.status !== 'active') {
+                alert('No active draw available');
+                return;
+            }
+            
+            if (!currentDrawData.participants?.length) {
+                alert('No participants in the draw');
+                return;
+            }
+            
+            if (!confirm('Are you sure you want to select a winner? This will end the current draw.')) {
+                return;
+            }
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/draws/${currentDrawData._id}/select-winner`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`🎉 Winner selected!\n\nNickname: ${data.data.winner.nickname}\nPrize: €${data.data.winner.prizeAmount}\n\nTotal Participants: ${data.data.totalParticipants}\nTotal Entries: ${data.data.totalEntries}`);
+                    await loadCurrentDraw();
+                    await loadGamePlayers();
+                } else {
+                    alert(data.message || 'Error selecting winner');
+                }
+            } catch (error) {
+                console.error('Error selecting winner:', error);
+                alert('Server error');
+            }
+        }
+
+        // Load game players
+        async function loadGamePlayers() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/players`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const tableBody = document.getElementById('gamePlayersTable');
+                    
+                    if (!data.data.length) {
+                        tableBody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No players yet</td></tr>';
+                        return;
+                    }
+                    
+                    tableBody.innerHTML = data.data.slice(0, 10).map((player, index) => `
+                        <tr class="table-row">
+                            <td class="px-4 py-3">
+                                <span class="${index < 3 ? 'text-lg font-bold' : ''}">
+                                    ${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 font-medium">${player.nickname}</td>
+                            <td class="px-4 py-3">
+                                <span class="text-amber-600 font-bold">${player.totalCoins}</span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="flex items-center">
+                                    <i class="fas fa-fire text-orange-500 mr-1"></i>
+                                    ${player.currentStreak}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">${player.treasuresFound}</td>
+                            <td class="px-4 py-3">
+                                <button onclick="togglePlayerBlock('${player.visitorId}', ${player.isBlocked})" 
+                                    class="px-3 py-1 rounded text-sm ${player.isBlocked ? 'bg-green-100 text-green-700 hover:bg-green-200' : 'bg-red-100 text-red-700 hover:bg-red-200'}">
+                                    ${player.isBlocked ? 'Unblock' : 'Block'}
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading players:', error);
+            }
+        }
+
+        // Toggle player block
+        async function togglePlayerBlock(visitorId, currentStatus) {
+            const action = currentStatus ? 'unblock' : 'block';
+            if (!confirm(`Are you sure you want to ${action} this player?`)) return;
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/players/${visitorId}/block`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ isBlocked: !currentStatus })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Player ${action}ed successfully`);
+                    await loadGamePlayers();
+                } else {
+                    alert(data.message || 'Error updating player');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+
+        // Create treasure
+        async function createTreasure() {
+            const location = document.getElementById('treasureLocation').value;
+            const coinValue = parseInt(document.getElementById('treasureCoinValue').value) || 25;
+            const maxFinds = parseInt(document.getElementById('treasureMaxClaims').value) || 10;
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/create-treasure`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ location, coinValue, maxFinds })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Treasure created in ${location} worth ${coinValue} coins!`);
+                    document.getElementById('treasureCoinValue').value = '';
+                    document.getElementById('treasureMaxClaims').value = '';
+                    await loadActiveTreasures();
+                } else {
+                    alert(data.message || 'Error creating treasure');
+                }
+            } catch (error) {
+                console.error('Error creating treasure:', error);
+                alert('Server error');
+            }
+        }
+
+        // Load active treasures
+        async function loadActiveTreasures() {
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/treasures`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                const container = document.getElementById('activeTreasuresList');
+                
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.filter(t => t.isActive).map(treasure => `
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg p-4 border border-amber-200">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-2xl">💎</span>
+                                <button onclick="deleteTreasure('${treasure._id}')" class="text-red-500 hover:text-red-700">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <p class="font-semibold text-gray-800">${treasure.location}</p>
+                            <p class="text-amber-600 font-bold">${treasure.coinValue} coins</p>
+                            <p class="text-xs text-gray-500 mt-1">
+                                Claims: ${treasure.foundBy?.length || 0}/${treasure.maxFinds}
+                            </p>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-4">No active treasures. Create one above!</p>';
+                }
+            } catch (error) {
+                console.error('Error loading treasures:', error);
+            }
+        }
+
+        // Delete treasure
+        async function deleteTreasure(treasureId) {
+            if (!confirm('Delete this treasure?')) return;
+            
+            const token = localStorage.getItem('adminToken');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/game/treasures/${treasureId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    await loadActiveTreasures();
+                } else {
+                    alert(data.message || 'Error deleting treasure');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Server error');
+            }
+        }
+    </script>
+</body>
+</html>

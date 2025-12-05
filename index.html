@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobsConnect - Your Global Marketplace</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="GlobsConnect - A global marketplace connecting vendors and buyers worldwide. Shop fashion, beauty, crafts, education, and more.">
+    <meta name="keywords" content="marketplace, global shopping, vendors, fashion, beauty, crafts, education, GlobsConnect">
+    <meta name="author" content="GlobsConnect">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://globsconnect.com/">
+    <meta property="og:title" content="GlobsConnect - Your Global Marketplace">
+    <meta property="og:description" content="Connect with vendors worldwide. Shop unique products from fashion, beauty, crafts, and more.">
+    <meta property="og:image" content="/images/og-image.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GlobsConnect - Your Global Marketplace">
+    <meta name="twitter:description" content="Connect with vendors worldwide. Shop unique products from fashion, beauty, crafts, and more.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Professional Fonts - Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Professional Typography */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Better link transitions */
+        a {
+            transition: all 0.2s ease;
+        }
+        
+        /* Professional button styles */
+        .btn-primary {
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+        
+        /* Banner Text - Crystal Clear Visibility */
+        .banner-text {
+            color: #ffffff;
+        }
+        .banner-heading {
+            color: #ffffff !important;
+            font-weight: 800 !important;
+            text-shadow: 
+                2px 2px 0px rgba(0,0,0,1),
+                -1px -1px 0px rgba(0,0,0,1),
+                1px -1px 0px rgba(0,0,0,1),
+                -1px 1px 0px rgba(0,0,0,1),
+                0 4px 8px rgba(0,0,0,0.8);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .banner-desc {
+            color: #ffffff !important;
+            font-weight: 500 !important;
+            font-size: 1.25rem !important;
+            text-shadow: 
+                1px 1px 0px rgba(0,0,0,1),
+                -1px -1px 0px rgba(0,0,0,0.8),
+                0 2px 4px rgba(0,0,0,0.9);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+        /* Dark overlay for better text contrast */
+        .banner-overlay {
+            background: linear-gradient(
+                to right,
+                rgba(0,0,0,0.75) 0%,
+                rgba(0,0,0,0.6) 50%,
+                rgba(0,0,0,0.4) 100%
+            );
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-2xl animate-pulse"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[8px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <div class="relative group">
+                        <a href="#" class="text-dark font-medium hover:text-primary transition flex items-center">
+                            Categories <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="absolute top-full left-0 bg-white shadow-xl rounded-lg py-4 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <a href="pages/fashion.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-tshirt mr-3 text-pink-500"></i>Fashion & Style
+                            </a>
+                            <a href="pages/beauty.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-spa mr-3 text-purple-500"></i>Beauty & Wellness
+                            </a>
+                            <a href="pages/crafts.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-paint-brush mr-3 text-orange-500"></i>Handmade Crafts
+                            </a>
+                            <a href="pages/tours.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-map-marked-alt mr-3 text-green-500"></i>Tour Guides
+                            </a>
+                            <a href="pages/education.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>Education
+                            </a>
+                            <a href="pages/skills.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-tools mr-3 text-red-500"></i>Skills Learning
+                            </a>
+                            <a href="pages/creative.html" class="block px-6 py-3 hover:bg-gray-50 hover:text-primary transition">
+                                <i class="fas fa-lightbulb mr-3 text-yellow-500"></i>Creative Design
+                            </a>
+                        </div>
+                    </div>
+                    <a href="pages/pricing.html" class="text-dark font-medium hover:text-primary transition">Pricing</a>
+                    <a href="pages/vendors.html" class="text-dark font-medium hover:text-primary transition">Become a Vendor</a>
+                    <a href="pages/about.html" class="text-dark font-medium hover:text-primary transition">About</a>
+                    <a href="pages/contact.html" class="text-dark font-medium hover:text-primary transition">Contact</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="pages/login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="pages/register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition transform hover:scale-105">
+                        Sign Up Free
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-dark text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 space-y-4">
+                <a href="index.html" class="block py-2 text-dark hover:text-primary">Home</a>
+                <a href="pages/fashion.html" class="block py-2 text-dark hover:text-primary">Fashion</a>
+                <a href="pages/beauty.html" class="block py-2 text-dark hover:text-primary">Beauty</a>
+                <a href="pages/crafts.html" class="block py-2 text-dark hover:text-primary">Crafts</a>
+                <a href="pages/tours.html" class="block py-2 text-dark hover:text-primary">Tours</a>
+                <a href="pages/education.html" class="block py-2 text-dark hover:text-primary">Education</a>
+                <a href="pages/skills.html" class="block py-2 text-dark hover:text-primary">Skills</a>
+                <a href="pages/creative.html" class="block py-2 text-dark hover:text-primary">Creative</a>
+                <a href="pages/pricing.html" class="block py-2 text-dark hover:text-primary">Pricing</a>
+                <div class="flex space-x-4 pt-4">
+                    <a href="pages/login.html" class="flex-1 text-center py-2 border border-primary text-primary rounded-full">Login</a>
+                    <a href="pages/register.html" class="flex-1 text-center py-2 bg-primary text-white rounded-full">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Advertisement Slider -->
+    <section class="relative overflow-hidden">
+        <div id="adSlider" class="relative h-[500px] md:h-[600px]">
+            <!-- Slide 1 -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-100" data-slide="0">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=800&fit=crop" alt="Marketplace" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 banner-overlay"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl banner-text">
+                            <span class="bg-accent text-dark px-4 py-1 rounded-full text-sm font-semibold mb-4 inline-block shadow-lg">🔥 Featured This Week</span>
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4 banner-heading">Connect Your Business to the World</h1>
+                            <p class="text-xl mb-8 banner-desc">Join thousands of vendors selling fashion, crafts, beauty products & more. Start your journey today!</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="pages/register.html" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105 shadow-lg">
+                                    Start Selling Free
+                                </a>
+                                <a href="#categories" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition shadow-lg">
+                                    Explore Categories
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-slide="1">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1920&h=800&fit=crop" alt="Beauty Products" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 banner-overlay"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl banner-text">
+                            <span class="bg-white text-pink-600 px-4 py-1 rounded-full text-sm font-semibold mb-4 inline-block shadow-lg">💄 Beauty Week Special</span>
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4 banner-heading">Discover Beauty & Wellness</h1>
+                            <p class="text-xl mb-8 banner-desc">Premium beauty products, skincare essentials, and wellness services from certified vendors.</p>
+                            <a href="pages/beauty.html" class="bg-white text-pink-600 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105 shadow-lg">
+                                Shop Beauty Products
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-slide="2">
+                <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1920&h=800&fit=crop" alt="Handmade Crafts" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 banner-overlay"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl banner-text">
+                            <span class="bg-white text-emerald-600 px-4 py-1 rounded-full text-sm font-semibold mb-4 inline-block shadow-lg">🎨 Handmade Excellence</span>
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4 banner-heading">Unique Handmade Crafts</h1>
+                            <p class="text-xl mb-8 banner-desc">Support artisans worldwide. Each piece tells a story of creativity and passion.</p>
+                            <a href="pages/crafts.html" class="bg-white text-emerald-600 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105 shadow-lg">
+                                Explore Crafts
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0" data-slide="3">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&h=800&fit=crop" alt="Online Learning" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 banner-overlay"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-2xl banner-text">
+                            <span class="bg-white text-blue-600 px-4 py-1 rounded-full text-sm font-semibold mb-4 inline-block shadow-lg">📚 Learn & Grow</span>
+                            <h1 class="text-4xl md:text-6xl font-bold mb-4 banner-heading">Master New Skills Today</h1>
+                            <p class="text-xl mb-8 banner-desc">Expert-led courses in design, technology, business, and more. Learn at your own pace.</p>
+                            <a href="pages/skills.html" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105 shadow-lg">
+                                Browse Courses
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3">
+                <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="0"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="1"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="2"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition" data-slide="3"></button>
+            </div>
+
+            <!-- Arrow Controls -->
+            <button id="prevSlide" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white transition">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="nextSlide" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white transition">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Sponsor Ad Banner -->
+    <section class="bg-gradient-to-r from-accent to-orange-500 py-3">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center space-x-4 text-white">
+                <span class="text-sm font-medium">SPONSORED</span>
+                <span class="text-lg">🎉 Use code <strong>CONNECT20</strong> for 20% off your first purchase!</span>
+                <a href="#" class="bg-white text-accent px-4 py-1 rounded-full text-sm font-semibold hover:shadow-lg transition">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Our Categories</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Explore Our Marketplace</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Discover a world of possibilities. From fashion to education, we connect you with the best vendors and services.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Fashion -->
+                <a href="pages/fashion.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=300&fit=crop" alt="Fashion & Style" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-pink-500/60 to-transparent"></div>
+                            <i class="fas fa-tshirt text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Fashion & Style</h3>
+                            <p class="text-gray-600 text-sm mb-4">Trendy clothing, accessories, and fashion items from top designers.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Beauty -->
+                <a href="pages/beauty.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop" alt="Beauty & Wellness" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-purple-500/60 to-transparent"></div>
+                            <i class="fas fa-spa text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Beauty & Wellness</h3>
+                            <p class="text-gray-600 text-sm mb-4">Premium skincare, cosmetics, and wellness products.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Crafts -->
+                <a href="pages/crafts.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=400&h=300&fit=crop" alt="Handmade Crafts" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-orange-500/60 to-transparent"></div>
+                            <i class="fas fa-paint-brush text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Handmade Crafts</h3>
+                            <p class="text-gray-600 text-sm mb-4">Unique artisan creations, handcrafted with love and creativity.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Tours -->
+                <a href="pages/tours.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&h=300&fit=crop" alt="Tour Guides" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-500/60 to-transparent"></div>
+                            <i class="fas fa-map-marked-alt text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Tour Guides</h3>
+                            <p class="text-gray-600 text-sm mb-4">Expert local guides for unforgettable travel experiences.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Education -->
+                <a href="pages/education.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop" alt="Education" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-indigo-500/60 to-transparent"></div>
+                            <i class="fas fa-graduation-cap text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Education</h3>
+                            <p class="text-gray-600 text-sm mb-4">Quality tutoring, courses, and educational resources.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Skills -->
+                <a href="pages/skills.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=300&fit=crop" alt="Skills Learning" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-rose-500/60 to-transparent"></div>
+                            <i class="fas fa-tools text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Skills Learning</h3>
+                            <p class="text-gray-600 text-sm mb-4">Master new skills with expert-led workshops and courses.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Creative Design -->
+                <a href="pages/creative.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop" alt="Creative Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-orange-500/60 to-transparent"></div>
+                            <i class="fas fa-lightbulb text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Creative Design</h3>
+                            <p class="text-gray-600 text-sm mb-4">Professional design services for your brand and business.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Weekly Creative -->
+                <a href="pages/weekly-creative.html" class="group">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="h-48 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=300&fit=crop" alt="Weekly Creative" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-teal-500/60 to-transparent"></div>
+                            <i class="fas fa-star text-4xl text-white absolute bottom-4 right-4 opacity-80"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-dark mb-2">Weekly Creative</h3>
+                            <p class="text-gray-600 text-sm mb-4">Featured in-house designs and creative inspirations.</p>
+                            <span class="text-primary font-semibold flex items-center">
+                                Explore <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Trending Now</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Featured Products & Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop" alt="Designer Summer Collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded-full text-xs font-semibold">HOT</span>
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-500 uppercase">Fashion</span>
+                        <h3 class="font-semibold text-dark mt-1">Designer Summer Collection</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(128)</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-primary">$89.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-secondary transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop" alt="Organic Skincare Set" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">NEW</span>
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-500 uppercase">Beauty</span>
+                        <h3 class="font-semibold text-dark mt-1">Organic Skincare Set</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(256)</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-primary">$149.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-secondary transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528820450286-8c71113f9c06?w=400&h=400&fit=crop" alt="Handwoven Wall Art" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-500 uppercase">Crafts</span>
+                        <h3 class="font-semibold text-dark mt-1">Handwoven Wall Art</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(89)</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-primary">$65.00</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-secondary transition">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Card -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden group hover:shadow-xl transition">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=400&fit=crop" alt="Web Development Course" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">TOP RATED</span>
+                        <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-gray-500 uppercase">Skills</span>
+                        <h3 class="font-semibold text-dark mt-1">Web Development Course</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">(512)</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <span class="text-2xl font-bold text-primary">$199.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-secondary transition">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center text-primary font-semibold hover:text-secondary transition">
+                    View All Products <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                <div>
+                    <div class="text-5xl font-bold mb-2" data-count="15000">0</div>
+                    <div class="text-white/80">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2" data-count="5000">0</div>
+                    <div class="text-white/80">Active Vendors</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2" data-count="50000">0</div>
+                    <div class="text-white/80">Products Listed</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold mb-2" data-count="100">0</div>
+                    <div class="text-white/80">Countries Reached</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Who We Are</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Our Vision & Mission</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Vision Card -->
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-3xl transform rotate-2 group-hover:rotate-3 transition-transform"></div>
+                    <div class="relative bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-eye text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-4">Our Vision</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            <!-- EDIT YOUR VISION STATEMENT HERE -->
+                            To be the world's most trusted and inclusive marketplace that empowers entrepreneurs, artisans, and creators from every corner of the globe to share their talents, products, and services with a connected global community.
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <div class="flex items-center text-primary font-semibold">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                Inspiring Global Connections
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-accent to-orange-500 rounded-3xl transform -rotate-2 group-hover:-rotate-3 transition-transform"></div>
+                    <div class="relative bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+                        <div class="w-16 h-16 bg-gradient-to-r from-accent to-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-rocket text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark mb-4">Our Mission</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            <!-- EDIT YOUR MISSION STATEMENT HERE -->
+                            To provide an accessible, secure, and innovative platform that connects vendors with customers worldwide, while offering affordable solutions, empowering small businesses, and fostering creativity, education, and economic growth in communities everywhere.
+                        </p>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <div class="flex items-center text-accent font-semibold">
+                                <i class="fas fa-heart mr-2"></i>
+                                Empowering Entrepreneurs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Values -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-dark text-center mb-10">Our Core Values</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-2xl text-blue-500"></i>
+                        </div>
+                        <h4 class="font-bold text-dark mb-2">Trust</h4>
+                        <p class="text-gray-500 text-sm">Building reliable relationships</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-leaf text-2xl text-green-500"></i>
+                        </div>
+                        <h4 class="font-bold text-dark mb-2">Sustainability</h4>
+                        <p class="text-gray-500 text-sm">Eco-friendly practices</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-purple-500"></i>
+                        </div>
+                        <h4 class="font-bold text-dark mb-2">Community</h4>
+                        <p class="text-gray-500 text-sm">Supporting each other</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-bolt text-2xl text-orange-500"></i>
+                        </div>
+                        <h4 class="font-bold text-dark mb-2">Innovation</h4>
+                        <p class="text-gray-500 text-sm">Always improving</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team GlobsConnect Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">The People Behind GlobsConnect</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Meet Our Team</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Passionate individuals dedicated to connecting the world through commerce, creativity, and community.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="teamGrid">
+                <!-- Team Member 1 - Founder/CEO -->
+                <div class="group" id="teamMember1">
+                    <div class="bg-gray-50 rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg group-hover:border-primary transition">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Founder & CEO" 
+                                 id="teamImg1"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName1">Jeremiah Akpan</h3>
+                        <p class="text-primary font-semibold text-sm mt-1" id="teamRole1">Founder & CEO</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio1">Visionary leader driving global connections and empowering entrepreneurs worldwide.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="group" id="teamMember2">
+                    <div class="bg-gray-50 rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-secondary/20 shadow-lg group-hover:border-secondary transition">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Co-Founder" 
+                                 id="teamImg2"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName2">Team Member Name</h3>
+                        <p class="text-secondary font-semibold text-sm mt-1" id="teamRole2">Co-Founder</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio2">Building bridges across cultures and creating opportunities for all.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-secondary hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-secondary hover:text-white transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-secondary hover:text-white transition">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="group" id="teamMember3">
+                    <div class="bg-gray-50 rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-accent/20 shadow-lg group-hover:border-accent transition">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" 
+                                 alt="CTO" 
+                                 id="teamImg3"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName3">Team Member Name</h3>
+                        <p class="text-accent font-semibold text-sm mt-1" id="teamRole3">Chief Technology Officer</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio3">Tech wizard bringing innovative solutions and seamless experiences.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-accent hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-accent hover:text-white transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-accent hover:text-white transition">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="group" id="teamMember4">
+                    <div class="bg-gray-50 rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-green-400/20 shadow-lg group-hover:border-green-400 transition">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Marketing Lead" 
+                                 id="teamImg4"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName4">Team Member Name</h3>
+                        <p class="text-green-500 font-semibold text-sm mt-1" id="teamRole4">Marketing Director</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio4">Creative storyteller spreading the GlobsConnect message worldwide.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Global Activity Map -->
+    <section class="py-20 bg-gradient-to-br from-dark via-violet-900 to-dark overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Real-Time Activity</span>
+                <h2 class="text-4xl font-bold text-white mt-2">Our Global Presence</h2>
+                <p class="text-gray-300 mt-4 max-w-2xl mx-auto">Watch live activity from vendors, customers, and orders happening around the world right now.</p>
+            </div>
+
+            <!-- Live Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
+                    <div class="flex items-center justify-center space-x-2 mb-2">
+                        <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-green-400 text-sm font-semibold">LIVE</span>
+                    </div>
+                    <p class="text-3xl font-bold text-white" id="liveVendors">247</p>
+                    <p class="text-gray-400 text-sm">Active Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
+                    <div class="flex items-center justify-center space-x-2 mb-2">
+                        <span class="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></span>
+                        <span class="text-blue-400 text-sm font-semibold">ONLINE</span>
+                    </div>
+                    <p class="text-3xl font-bold text-white" id="liveCustomers">1,842</p>
+                    <p class="text-gray-400 text-sm">Customers Online</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
+                    <div class="flex items-center justify-center space-x-2 mb-2">
+                        <span class="w-3 h-3 bg-amber-400 rounded-full animate-pulse"></span>
+                        <span class="text-amber-400 text-sm font-semibold">TODAY</span>
+                    </div>
+                    <p class="text-3xl font-bold text-white" id="liveOrders">386</p>
+                    <p class="text-gray-400 text-sm">Orders Today</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
+                    <div class="flex items-center justify-center space-x-2 mb-2">
+                        <span class="w-3 h-3 bg-purple-400 rounded-full animate-pulse"></span>
+                        <span class="text-purple-400 text-sm font-semibold">TOTAL</span>
+                    </div>
+                    <p class="text-3xl font-bold text-white" id="liveProducts">12,459</p>
+                    <p class="text-gray-400 text-sm">Products Listed</p>
+                </div>
+            </div>
+
+            <!-- Interactive World Map -->
+            <div class="relative bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 overflow-hidden" style="height: 500px;">
+                <!-- Map Legend -->
+                <div class="absolute top-4 left-4 z-20 bg-dark/80 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                    <h4 class="text-white font-semibold mb-3 text-sm">Live Activity</h4>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-green-400 rounded-full"></span>
+                            <span class="text-gray-300">Vendors</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-blue-400 rounded-full"></span>
+                            <span class="text-gray-300">Customers</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-amber-400 rounded-full"></span>
+                            <span class="text-gray-300">New Orders</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 bg-purple-400 rounded-full"></span>
+                            <span class="text-gray-300">Products</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="absolute top-4 right-4 z-20 bg-dark/80 backdrop-blur-sm rounded-xl p-4 border border-white/20 w-64 max-h-80 overflow-hidden">
+                    <h4 class="text-white font-semibold mb-3 text-sm flex items-center">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></span>
+                        Live Feed
+                    </h4>
+                    <div id="activityFeed" class="space-y-2 text-xs overflow-y-auto max-h-60">
+                        <!-- Activities will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- SVG World Map -->
+                <div id="worldMap" class="w-full h-full relative">
+                    <svg viewBox="0 0 1000 500" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+                        <!-- World Map Paths (simplified) -->
+                        <defs>
+                            <radialGradient id="pulseGradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:white;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:white;stop-opacity:0" />
+                            </radialGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Simplified continent shapes -->
+                        <g fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.5">
+                            <!-- North America -->
+                            <path d="M150,80 Q200,60 250,80 L280,100 Q300,120 280,150 L250,180 Q220,200 180,190 L140,160 Q120,130 150,80Z"/>
+                            <!-- South America -->
+                            <path d="M220,220 Q250,210 270,240 L280,300 Q270,360 240,380 L220,350 Q200,300 220,220Z"/>
+                            <!-- Europe -->
+                            <path d="M450,80 Q500,70 540,90 L560,120 Q550,150 520,140 L480,130 Q450,120 450,80Z"/>
+                            <!-- Africa -->
+                            <path d="M460,160 Q500,150 530,180 L540,250 Q520,320 480,330 L450,290 Q440,220 460,160Z"/>
+                            <!-- Asia -->
+                            <path d="M560,60 Q650,50 750,80 L820,120 Q850,160 820,200 L750,220 Q680,230 620,200 L580,150 Q550,100 560,60Z"/>
+                            <!-- Australia -->
+                            <path d="M780,280 Q830,270 860,300 L870,340 Q850,370 810,360 L780,330 Q760,300 780,280Z"/>
+                            <!-- Russia/Northern Asia -->
+                            <path d="M560,40 Q700,20 850,50 L880,80 Q870,100 820,90 L700,70 Q600,60 560,40Z"/>
+                        </g>
+
+                        <!-- Connection Lines (animated) -->
+                        <g id="connectionLines" stroke-opacity="0.3" fill="none" stroke-width="1">
+                            <!-- Lines will be drawn by JavaScript -->
+                        </g>
+
+                        <!-- Activity Points Container -->
+                        <g id="activityPoints">
+                            <!-- Points will be added by JavaScript -->
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Floating Activity Notifications -->
+                <div id="floatingNotifications" class="absolute inset-0 pointer-events-none overflow-hidden">
+                    <!-- Floating notifications will appear here -->
+                </div>
+            </div>
+
+            <!-- Country Stats -->
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-6 gap-4">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🇩🇪</span>
+                    <p class="text-white font-semibold">Germany</p>
+                    <p class="text-gray-400 text-xs">HQ • 89 Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🇳🇬</span>
+                    <p class="text-white font-semibold">Nigeria</p>
+                    <p class="text-gray-400 text-xs">45 Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🇺🇸</span>
+                    <p class="text-white font-semibold">USA</p>
+                    <p class="text-gray-400 text-xs">62 Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🇬🇧</span>
+                    <p class="text-white font-semibold">UK</p>
+                    <p class="text-gray-400 text-xs">38 Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🇫🇷</span>
+                    <p class="text-white font-semibold">France</p>
+                    <p class="text-gray-400 text-xs">27 Vendors</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                    <span class="text-2xl mb-2 block">🌍</span>
+                    <p class="text-white font-semibold">Others</p>
+                    <p class="text-gray-400 text-xs">86+ Countries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Vendor CTA -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="bg-dark rounded-3xl overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-12 flex flex-col justify-center">
+                        <span class="text-accent font-semibold text-sm uppercase tracking-wider">Start Earning Today</span>
+                        <h2 class="text-4xl font-bold text-white mt-2 mb-4">Become a Vendor</h2>
+                        <p class="text-gray-300 mb-8">Join our global marketplace and reach millions of customers worldwide. Low commission rates, powerful tools, and dedicated support.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-white">
+                                <i class="fas fa-check-circle text-accent mr-3"></i>
+                                Free to join, no hidden fees
+                            </li>
+                            <li class="flex items-center text-white">
+                                <i class="fas fa-check-circle text-accent mr-3"></i>
+                                Only 10% commission on sales
+                            </li>
+                            <li class="flex items-center text-white">
+                                <i class="fas fa-check-circle text-accent mr-3"></i>
+                                Powerful vendor dashboard
+                            </li>
+                            <li class="flex items-center text-white">
+                                <i class="fas fa-check-circle text-accent mr-3"></i>
+                                24/7 customer support
+                            </li>
+                        </ul>
+                        <a href="pages/register.html?type=vendor" class="inline-block bg-gradient-to-r from-accent to-orange-500 text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105 w-fit">
+                            Start Selling Now <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="bg-gradient-to-br from-primary to-secondary p-12 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <i class="fas fa-store text-8xl mb-6 opacity-80"></i>
+                            <h3 class="text-2xl font-bold mb-2">Your Store, Your Rules</h3>
+                            <p class="opacity-80">Set your own prices, manage inventory, and grow your business.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">What Our Users Say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"ConnectWorld transformed my small craft business. I now ship to customers in 30+ countries!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
+                            SA
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-dark">Sarah Anderson</div>
+                            <div class="text-sm text-gray-500">Craft Vendor</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The course marketplace helped me monetize my expertise. Best decision I ever made!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
+                            MJ
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-dark">Michael Johnson</div>
+                            <div class="text-sm text-gray-500">Course Instructor</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"As a tour guide, this platform helped me connect with travelers from around the world."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold">
+                            EL
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold text-dark">Elena Lopez</div>
+                            <div class="text-sm text-gray-500">Tour Guide</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
+                <p class="text-gray-400 mb-8">Subscribe to our newsletter for exclusive deals, new vendor announcements, and more!</p>
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button type="submit" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="index.html" class="flex items-center space-x-3 mb-6 group">
+                        <div class="relative">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                                <i class="fas fa-globe-americas text-white text-2xl"></i>
+                            </div>
+                            <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full flex items-center justify-center">
+                                <i class="fas fa-link text-white text-[8px]"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-2xl font-extrabold tracking-tight text-white">
+                                Globs<span class="text-secondary">Connect</span>
+                            </span>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                        </div>
+                    </a>
+                    <p class="mb-6">Your global marketplace connecting creators, vendors, and customers worldwide. Buy, sell, and learn from the best.</p>
+                    
+                    <!-- CONTACT DETAILS IN FOOTER -->
+                    <div class="mb-6 space-y-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                            <span>Mühlendamm 72, 22087 Hamburg, Germany</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            <span>+49 152 1070 9311</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span>info@globsconnect.com</span>
+                        </div>
+                    </div>
+                    
+                    <!-- SOCIAL MEDIA LINKS -->
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/globsconnect/" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/4915210709311" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:info@globsconnect.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-500 transition">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="pages/fashion.html" class="hover:text-primary transition">Fashion</a></li>
+                        <li><a href="pages/beauty.html" class="hover:text-primary transition">Beauty</a></li>
+                        <li><a href="pages/crafts.html" class="hover:text-primary transition">Handmade Crafts</a></li>
+                        <li><a href="pages/tours.html" class="hover:text-primary transition">Tour Guides</a></li>
+                        <li><a href="pages/education.html" class="hover:text-primary transition">Education</a></li>
+                        <li><a href="pages/skills.html" class="hover:text-primary transition">Skills</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="pages/about.html" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="pages/contact.html" class="hover:text-primary transition">Contact</a></li>
+                        <li><a href="pages/careers.html" class="hover:text-primary transition">Careers</a></li>
+                        <li><a href="pages/blog.html" class="hover:text-primary transition">Blog</a></li>
+                        <li><a href="pages/press.html" class="hover:text-primary transition">Press</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="pages/help.html" class="hover:text-primary transition">Help Center</a></li>
+                        <li><a href="pages/faq.html" class="hover:text-primary transition">FAQ</a></li>
+                        <li><a href="pages/shipping.html" class="hover:text-primary transition">Shipping Info</a></li>
+                        <li><a href="pages/returns.html" class="hover:text-primary transition">Returns</a></li>
+                        <li><a href="pages/privacy.html" class="hover:text-primary transition">Privacy Policy</a></li>
+                        <li><a href="pages/terms.html" class="hover:text-primary transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <img src="https://via.placeholder.com/50x30?text=Visa" alt="Visa" class="h-8">
+                    <img src="https://via.placeholder.com/50x30?text=MC" alt="Mastercard" class="h-8">
+                    <img src="https://via.placeholder.com/50x30?text=PayPal" alt="PayPal" class="h-8">
+                    <img src="https://via.placeholder.com/50x30?text=Stripe" alt="Stripe" class="h-8">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <!-- Live Map Script -->
+    <script>
+        // Live Global Map functionality
+        (function() {
+            // City coordinates on the SVG map (x, y)
+            const locations = {
+                // Europe
+                hamburg: { x: 500, y: 95, name: 'Hamburg', country: 'Germany', flag: '🇩🇪' },
+                berlin: { x: 510, y: 100, name: 'Berlin', country: 'Germany', flag: '🇩🇪' },
+                london: { x: 465, y: 105, name: 'London', country: 'UK', flag: '🇬🇧' },
+                paris: { x: 475, y: 115, name: 'Paris', country: 'France', flag: '🇫🇷' },
+                amsterdam: { x: 485, y: 100, name: 'Amsterdam', country: 'Netherlands', flag: '🇳🇱' },
+                madrid: { x: 455, y: 135, name: 'Madrid', country: 'Spain', flag: '🇪🇸' },
+                rome: { x: 505, y: 135, name: 'Rome', country: 'Italy', flag: '🇮🇹' },
+                // Africa
+                lagos: { x: 480, y: 220, name: 'Lagos', country: 'Nigeria', flag: '🇳🇬' },
+                accra: { x: 465, y: 215, name: 'Accra', country: 'Ghana', flag: '🇬🇭' },
+                nairobi: { x: 540, y: 250, name: 'Nairobi', country: 'Kenya', flag: '🇰🇪' },
+                johannesburg: { x: 520, y: 320, name: 'Johannesburg', country: 'South Africa', flag: '🇿🇦' },
+                cairo: { x: 525, y: 165, name: 'Cairo', country: 'Egypt', flag: '🇪🇬' },
+                // Americas
+                newyork: { x: 250, y: 125, name: 'New York', country: 'USA', flag: '🇺🇸' },
+                losangeles: { x: 175, y: 140, name: 'Los Angeles', country: 'USA', flag: '🇺🇸' },
+                miami: { x: 235, y: 165, name: 'Miami', country: 'USA', flag: '🇺🇸' },
+                toronto: { x: 245, y: 115, name: 'Toronto', country: 'Canada', flag: '🇨🇦' },
+                saopaulo: { x: 280, y: 310, name: 'São Paulo', country: 'Brazil', flag: '🇧🇷' },
+                // Asia
+                dubai: { x: 580, y: 175, name: 'Dubai', country: 'UAE', flag: '🇦🇪' },
+                mumbai: { x: 620, y: 190, name: 'Mumbai', country: 'India', flag: '🇮🇳' },
+                singapore: { x: 710, y: 235, name: 'Singapore', country: 'Singapore', flag: '🇸🇬' },
+                tokyo: { x: 820, y: 130, name: 'Tokyo', country: 'Japan', flag: '🇯🇵' },
+                beijing: { x: 750, y: 120, name: 'Beijing', country: 'China', flag: '🇨🇳' },
+                // Australia
+                sydney: { x: 850, y: 330, name: 'Sydney', country: 'Australia', flag: '🇦🇺' },
+                melbourne: { x: 840, y: 350, name: 'Melbourne', country: 'Australia', flag: '🇦🇺' }
+            };
+
+            const activityTypes = [
+                { type: 'vendor', color: '#4ade80', icon: 'fa-store', label: 'New vendor joined' },
+                { type: 'customer', color: '#60a5fa', icon: 'fa-user', label: 'Customer signed up' },
+                { type: 'order', color: '#fbbf24', icon: 'fa-shopping-cart', label: 'New order placed' },
+                { type: 'product', color: '#a855f7', icon: 'fa-box', label: 'Product listed' }
+            ];
+
+            const products = ['African Print Dress', 'Handmade Jewelry', 'Organic Shea Butter', 'Ankara Fabric', 'Leather Bag', 'Art Print', 'Spice Collection', 'Coffee Beans', 'Woven Basket', 'Ceramic Vase'];
+            const names = ['Amara O.', 'John D.', 'Fatima K.', 'Chen W.', 'Sarah M.', 'Kwame A.', 'Emma L.', 'Omar H.', 'Priya S.', 'Carlos R.', 'Aisha B.', 'James T.'];
+
+            const activityFeed = document.getElementById('activityFeed');
+            const activityPointsGroup = document.getElementById('activityPoints');
+            const floatingNotifications = document.getElementById('floatingNotifications');
+
+            // Generate random activity
+            function generateActivity() {
+                const locationKeys = Object.keys(locations);
+                const location = locations[locationKeys[Math.floor(Math.random() * locationKeys.length)]];
+                const activity = activityTypes[Math.floor(Math.random() * activityTypes.length)];
+                const name = names[Math.floor(Math.random() * names.length)];
+                const product = products[Math.floor(Math.random() * products.length)];
+
+                return {
+                    ...activity,
+                    location,
+                    name,
+                    product,
+                    time: 'Just now'
+                };
+            }
+
+            // Add point to map
+            function addMapPoint(activity) {
+                const point = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                point.innerHTML = `
+                    <circle cx="${activity.location.x}" cy="${activity.location.y}" r="8" fill="${activity.color}" fill-opacity="0.3">
+                        <animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="fill-opacity" values="0.3;0.1;0.3" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="${activity.location.x}" cy="${activity.location.y}" r="4" fill="${activity.color}" filter="url(#glow)"/>
+                `;
+                activityPointsGroup.appendChild(point);
+
+                // Remove after animation
+                setTimeout(() => point.remove(), 5000);
+            }
+
+            // Add floating notification
+            function addFloatingNotification(activity) {
+                const notification = document.createElement('div');
+                notification.className = 'absolute bg-white rounded-lg shadow-xl p-3 flex items-center space-x-2 animate-pulse';
+                notification.style.cssText = `
+                    left: ${(activity.location.x / 10) + Math.random() * 10}%;
+                    top: ${(activity.location.y / 5) + Math.random() * 10}%;
+                    animation: floatUp 3s ease-out forwards;
+                    z-index: 10;
+                `;
+                
+                let message = '';
+                switch(activity.type) {
+                    case 'vendor':
+                        message = `${activity.name} opened a shop`;
+                        break;
+                    case 'customer':
+                        message = `${activity.name} joined`;
+                        break;
+                    case 'order':
+                        message = `${activity.name} ordered ${activity.product}`;
+                        break;
+                    case 'product':
+                        message = `${activity.product} listed`;
+                        break;
+                }
+
+                notification.innerHTML = `
+                    <span class="text-lg">${activity.location.flag}</span>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-800">${message}</p>
+                        <p class="text-xs text-gray-500">${activity.location.name}</p>
+                    </div>
+                `;
+
+                floatingNotifications.appendChild(notification);
+                setTimeout(() => notification.remove(), 3000);
+            }
+
+            // Add to activity feed
+            function addToFeed(activity) {
+                const feedItem = document.createElement('div');
+                feedItem.className = 'flex items-start space-x-2 p-2 bg-white/5 rounded-lg opacity-0 transition-opacity duration-500';
+                
+                let message = '';
+                switch(activity.type) {
+                    case 'vendor':
+                        message = `<strong>${activity.name}</strong> opened a shop in ${activity.location.name}`;
+                        break;
+                    case 'customer':
+                        message = `<strong>${activity.name}</strong> joined from ${activity.location.name}`;
+                        break;
+                    case 'order':
+                        message = `<strong>${activity.name}</strong> ordered ${activity.product}`;
+                        break;
+                    case 'product':
+                        message = `<strong>${activity.product}</strong> listed in ${activity.location.name}`;
+                        break;
+                }
+
+                feedItem.innerHTML = `
+                    <span class="text-lg">${activity.location.flag}</span>
+                    <div class="flex-1">
+                        <p class="text-gray-300 leading-tight">${message}</p>
+                        <p class="text-gray-500 text-xs mt-1">${activity.time}</p>
+                    </div>
+                `;
+
+                activityFeed.insertBefore(feedItem, activityFeed.firstChild);
+                setTimeout(() => feedItem.classList.remove('opacity-0'), 50);
+
+                // Keep only last 10 items
+                while (activityFeed.children.length > 10) {
+                    activityFeed.removeChild(activityFeed.lastChild);
+                }
+            }
+
+            // Update live stats with animation
+            function updateStats() {
+                const stats = {
+                    liveVendors: Math.floor(200 + Math.random() * 100),
+                    liveCustomers: Math.floor(1500 + Math.random() * 500),
+                    liveOrders: Math.floor(300 + Math.random() * 150),
+                    liveProducts: Math.floor(12000 + Math.random() * 1000)
+                };
+
+                Object.keys(stats).forEach(key => {
+                    const el = document.getElementById(key);
+                    if (el) {
+                        const current = parseInt(el.textContent.replace(/,/g, ''));
+                        const target = stats[key];
+                        animateNumber(el, current, target);
+                    }
+                });
+            }
+
+            function animateNumber(el, from, to) {
+                const duration = 1000;
+                const start = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - start;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const current = Math.floor(from + (to - from) * progress);
+                    el.textContent = current.toLocaleString();
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                requestAnimationFrame(update);
+            }
+
+            // Add connection line animation
+            function addConnectionLine() {
+                const locationKeys = Object.keys(locations);
+                const from = locations[locationKeys[Math.floor(Math.random() * locationKeys.length)]];
+                const to = locations[locationKeys[Math.floor(Math.random() * locationKeys.length)]];
+
+                if (from === to) return;
+
+                const connectionLines = document.getElementById('connectionLines');
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                
+                // Create curved path
+                const midX = (from.x + to.x) / 2;
+                const midY = (from.y + to.y) / 2 - 30;
+                const d = `M ${from.x} ${from.y} Q ${midX} ${midY} ${to.x} ${to.y}`;
+                
+                line.setAttribute('d', d);
+                line.setAttribute('stroke', '#6366f1');
+                line.setAttribute('stroke-dasharray', '5,5');
+                line.innerHTML = `
+                    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" fill="freeze"/>
+                    <animate attributeName="opacity" values="0;0.5;0" dur="3s" fill="freeze"/>
+                `;
+
+                connectionLines.appendChild(line);
+                setTimeout(() => line.remove(), 3000);
+            }
+
+            // Initial activities
+            for (let i = 0; i < 5; i++) {
+                const activity = generateActivity();
+                addToFeed(activity);
+                addMapPoint(activity);
+            }
+
+            // Generate new activity every 2-4 seconds
+            setInterval(() => {
+                const activity = generateActivity();
+                addToFeed(activity);
+                addMapPoint(activity);
+                
+                // Show floating notification 30% of the time
+                if (Math.random() > 0.7) {
+                    addFloatingNotification(activity);
+                }
+            }, 2000 + Math.random() * 2000);
+
+            // Update stats every 5 seconds
+            setInterval(updateStats, 5000);
+
+            // Add connection lines periodically
+            setInterval(addConnectionLine, 3000);
+
+            // Add CSS animation for floating notifications
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatUp {
+                    0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+                    20% { opacity: 1; transform: translateY(0) scale(1); }
+                    80% { opacity: 1; transform: translateY(-10px) scale(1); }
+                    100% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+                }
+            `;
+            document.head.appendChild(style);
+        })();
+    </script>
+
+    <!-- Floating Admin Portal Button -->
+    <a href="pages/admin-dashboard.html" id="adminPortalBtn" 
+        class="fixed bottom-36 right-6 z-50 group cursor-pointer"
+        title="Admin Portal">
+        <div class="relative">
+            <!-- Main button -->
+            <div class="relative bg-gradient-to-br from-violet-600 to-purple-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300">
+                <i class="fas fa-shield-alt text-xl"></i>
+            </div>
+        </div>
+        <!-- Tooltip -->
+        <div class="absolute bottom-full right-0 mb-2 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+            🔐 Admin Portal
+            <div class="absolute bottom-0 right-4 transform translate-y-1/2 rotate-45 w-2 h-2 bg-gray-900"></div>
+        </div>
+    </a>
+
+    <!-- Floating Treasure Game Button -->
+    <a href="pages/treasure-game.html" id="treasureGameBtn" 
+        class="fixed bottom-6 right-6 z-50 group cursor-pointer"
+        title="Play Hidden Treasure Game!">
+        <div class="flex flex-col items-center">
+            <!-- Play Game Label -->
+            <div class="mb-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm font-bold rounded-full shadow-lg animate-bounce whitespace-nowrap">
+                🎮 Play & Win!
+            </div>
+            <div class="relative">
+                <!-- Pulse animation ring -->
+                <div class="absolute inset-0 bg-amber-400 rounded-full animate-ping opacity-30"></div>
+                <!-- Main button -->
+                <div class="relative bg-gradient-to-br from-amber-500 to-orange-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300">
+                    <i class="fas fa-coins text-2xl"></i>
+                </div>
+                <!-- Notification badge -->
+                <div class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold animate-pulse">
+                    🎁
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <style>
+        /* Floating treasure button animation */
+        @keyframes treasureBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        #treasureGameBtn > div:first-child {
+            animation: treasureBounce 2s ease-in-out infinite;
+        }
+    </style>
+
+    <!-- Load Team Data from Admin Dashboard -->
+    <script>
+        // Load team data from localStorage (saved from admin dashboard)
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTeam = localStorage.getItem('globsconnect_team');
+            if (savedTeam) {
+                try {
+                    const teamData = JSON.parse(savedTeam);
+                    
+                    // Update each team member using their IDs
+                    for (let i = 1; i <= 4; i++) {
+                        const member = teamData[i];
+                        if (member) {
+                            // Update photo
+                            const img = document.getElementById(`teamImg${i}`);
+                            if (img && member.photoUrl) {
+                                img.src = member.photoUrl;
+                            }
+                            
+                            // Update name
+                            const nameEl = document.getElementById(`teamName${i}`);
+                            if (nameEl && member.name) {
+                                nameEl.textContent = member.name;
+                            }
+                            
+                            // Update role
+                            const roleEl = document.getElementById(`teamRole${i}`);
+                            if (roleEl && member.role) {
+                                roleEl.textContent = member.role;
+                            }
+                            
+                            // Update bio
+                            const bioEl = document.getElementById(`teamBio${i}`);
+                            if (bioEl && member.bio) {
+                                bioEl.textContent = member.bio;
+                            }
+                        }
+                    }
+                    
+                    console.log('✅ Team data loaded from admin settings');
+                } catch (error) {
+                    console.log('Error loading team data:', error);
+                }
+            } else {
+                console.log('No saved team data found - using default values');
+            }
+        });
+    </script>
+</body>
+</html>

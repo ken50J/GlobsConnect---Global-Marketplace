@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GlobsConnect</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about GlobsConnect - Connecting the world through commerce, creativity, and community. Founded in Hamburg, Germany.">
+    
+    <!-- Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="../index.html" class="text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="about.html" class="text-primary font-semibold">About</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary transition">Contact</a>
+                    <a href="pricing.html" class="text-gray-600 hover:text-primary transition">Pricing</a>
+                    <a href="login.html" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary via-purple-600 to-secondary py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold text-white mb-6">About GlobsConnect</h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto">Connecting the world through commerce, creativity, and community. We're building bridges across cultures and empowering entrepreneurs globally.</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Our Story</span>
+                    <h2 class="text-4xl font-bold text-dark mt-2 mb-6">From Hamburg to the World</h2>
+                    <p class="text-gray-600 mb-4">
+                        GlobsConnect was born from a simple yet powerful idea: to create a global marketplace where talented individuals, creative artisans, and passionate entrepreneurs can showcase their products and services to the world.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Founded in Hamburg, Germany, we started with a vision to break down barriers and connect people across borders. Today, we're proud to offer a diverse platform featuring fashion, beauty, handmade crafts, tour guides, education, creative design, and so much more.
+                    </p>
+                    <p class="text-gray-600">
+                        Our platform isn't just about transactions – it's about relationships, cultural exchange, and empowering people to turn their passions into thriving businesses.
+                    </p>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" alt="Team collaboration" class="rounded-2xl shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-primary text-white p-6 rounded-xl shadow-lg">
+                        <div class="text-3xl font-bold">2024</div>
+                        <div class="text-sm">Founded in Hamburg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">What Drives Us</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Our Vision & Mission</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Vision -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-primary">
+                    <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-4">Our Vision</h3>
+                    <p class="text-gray-600">
+                        To become the world's most inclusive and innovative global marketplace, where anyone, anywhere can connect, create, and thrive. We envision a world without borders in commerce, where talent and creativity are the only currencies that matter.
+                    </p>
+                </div>
+
+                <!-- Mission -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-secondary">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-4">Our Mission</h3>
+                    <p class="text-gray-600">
+                        To empower entrepreneurs, artisans, and service providers worldwide by providing them with a platform to showcase their talents, connect with global customers, and build sustainable businesses. We're committed to creating opportunities and fostering cultural exchange through commerce.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">What We Believe</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Our Core Values</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-2xl text-blue-500"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Trust</h4>
+                    <p class="text-gray-500 text-sm">Building reliable relationships with every interaction</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-2xl text-green-500"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Sustainability</h4>
+                    <p class="text-gray-500 text-sm">Eco-friendly practices for a better future</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-purple-500"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Community</h4>
+                    <p class="text-gray-500 text-sm">Supporting and uplifting each other</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl hover:shadow-lg transition">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-2xl text-orange-500"></i>
+                    </div>
+                    <h4 class="font-bold text-dark mb-2">Innovation</h4>
+                    <p class="text-gray-500 text-sm">Always improving and evolving</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">The People Behind GlobsConnect</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Meet Our Team</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Passionate individuals dedicated to connecting the world through commerce, creativity, and community.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="teamGrid">
+                <!-- Team Member 1 - Founder/CEO -->
+                <div class="group" id="teamMember1">
+                    <div class="bg-white rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg group-hover:border-primary transition">
+                            <!-- EDIT: Replace with actual team photo URL -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Founder & CEO" 
+                                 class="w-full h-full object-cover"
+                                 id="teamImg1">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName1">Jeremiah Akpan</h3>
+                        <p class="text-primary font-semibold text-sm mt-1" id="teamRole1">Founder & CEO</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio1">Visionary leader driving global connections and empowering entrepreneurs worldwide.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.instagram.com/globsconnect/" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="mailto:info@globsconnect.com" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="group" id="teamMember2">
+                    <div class="bg-white rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-secondary/20 shadow-lg group-hover:border-secondary transition">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Co-Founder" 
+                                 class="w-full h-full object-cover"
+                                 id="teamImg2">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName2">Team Member Name</h3>
+                        <p class="text-secondary font-semibold text-sm mt-1" id="teamRole2">Co-Founder</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio2">Building bridges across cultures and creating opportunities for all.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-secondary hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-secondary hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="group" id="teamMember3">
+                    <div class="bg-white rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-accent/20 shadow-lg group-hover:border-accent transition">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face" 
+                                 alt="CTO" 
+                                 class="w-full h-full object-cover"
+                                 id="teamImg3">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName3">Team Member Name</h3>
+                        <p class="text-accent font-semibold text-sm mt-1" id="teamRole3">Chief Technology Officer</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio3">Tech wizard bringing innovative solutions and seamless experiences.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-accent hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-accent hover:text-white transition">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="group" id="teamMember4">
+                    <div class="bg-white rounded-2xl p-6 text-center hover:shadow-xl transition transform hover:-translate-y-2">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-green-400/20 shadow-lg group-hover:border-green-400 transition">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face" 
+                                 alt="Marketing Lead" 
+                                 class="w-full h-full object-cover"
+                                 id="teamImg4">
+                        </div>
+                        <h3 class="text-xl font-bold text-dark" id="teamName4">Team Member Name</h3>
+                        <p class="text-green-500 font-semibold text-sm mt-1" id="teamRole4">Marketing Director</p>
+                        <p class="text-gray-500 text-sm mt-3" id="teamBio4">Creative storyteller spreading the GlobsConnect message worldwide.</p>
+                        <div class="flex justify-center space-x-3 mt-4">
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+                <div>
+                    <div class="text-4xl font-bold mb-2">1000+</div>
+                    <div class="text-white/80">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">50+</div>
+                    <div class="text-white/80">Verified Vendors</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">8</div>
+                    <div class="text-white/80">Categories</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold mb-2">20+</div>
+                    <div class="text-white/80">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-dark mb-6">Ready to Join GlobsConnect?</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Whether you're looking to shop unique products or start selling your own, we're here to help you connect with the world.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transition transform hover:scale-105">
+                    Get Started Today <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="contact.html" class="bg-gray-100 text-dark px-8 py-4 rounded-full font-semibold hover:bg-gray-200 transition">
+                    Contact Us <i class="fas fa-envelope ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-globe-americas text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold">
+                            <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Connecting the world through commerce, creativity, and community.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/globsconnect/" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/4915210709311" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="../index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="fashion.html" class="hover:text-white transition">Fashion & Style</a></li>
+                        <li><a href="#" class="hover:text-white transition">Beauty & Wellness</a></li>
+                        <li><a href="#" class="hover:text-white transition">Handmade Crafts</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tour Guides</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2 text-primary"></i>Mühlendamm 72, 22087 Hamburg, Germany</li>
+                        <li><i class="fas fa-phone mr-2 text-primary"></i>+49 152 1070 9311</li>
+                        <li><i class="fas fa-envelope mr-2 text-primary"></i>info@globsconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load team data from localStorage if available
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTeam = localStorage.getItem('globsconnect_team');
+            if (savedTeam) {
+                const teamData = JSON.parse(savedTeam);
+                
+                // Update each team member
+                for (let i = 1; i <= 4; i++) {
+                    if (teamData[i]) {
+                        const imgEl = document.getElementById(`teamImg${i}`);
+                        const nameEl = document.getElementById(`teamName${i}`);
+                        const roleEl = document.getElementById(`teamRole${i}`);
+                        const bioEl = document.getElementById(`teamBio${i}`);
+                        
+                        if (imgEl && teamData[i].photoUrl) imgEl.src = teamData[i].photoUrl;
+                        if (nameEl && teamData[i].name) nameEl.textContent = teamData[i].name;
+                        if (roleEl && teamData[i].role) roleEl.textContent = teamData[i].role;
+                        if (bioEl && teamData[i].bio) bioEl.textContent = teamData[i].bio;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

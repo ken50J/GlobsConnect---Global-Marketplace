@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion & Style - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="fashion.html" class="text-primary font-medium">Fashion</a>
+                    <a href="beauty.html" class="text-dark font-medium hover:text-primary transition">Beauty</a>
+                    <a href="crafts.html" class="text-dark font-medium hover:text-primary transition">Crafts</a>
+                    <a href="tours.html" class="text-dark font-medium hover:text-primary transition">Tours</a>
+                    <a href="education.html" class="text-dark font-medium hover:text-primary transition">Education</a>
+                    <a href="skills.html" class="text-dark font-medium hover:text-primary transition">Skills</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Hero -->
+    <section class="relative h-64 md:h-80 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=600&fit=crop" alt="Fashion Hero" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-pink-600/90 to-rose-500/80"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-white mb-8 md:mb-0">
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-medium">Over 5,000+ Products</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Fashion & Style</h1>
+                        <p class="text-white/90 max-w-lg">Discover trendy clothing, accessories, and fashion items from designers and boutiques worldwide.</p>
+                    </div>
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-tshirt text-6xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Products -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="font-bold text-dark mb-4">Filters</h3>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Subcategory</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Women's Clothing</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Men's Clothing</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Kids & Baby</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Shoes</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Accessories</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Bags & Purses</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Price Range</h4>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="Min" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" placeholder="Max" class="w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Rating Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Rating</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">& up</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">& up</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Vendor Type -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Vendor Type</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Verified Vendors</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Top Rated</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition">
+                            Apply Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <!-- Sort & View Options -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <p class="text-gray-600">Showing <strong>1-12</strong> of <strong>5,234</strong> products</p>
+                        <div class="flex items-center space-x-4">
+                            <select class="px-4 py-2 border rounded-lg text-sm focus:outline-none focus:border-primary">
+                                <option>Sort by: Featured</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest First</option>
+                                <option>Best Rated</option>
+                            </select>
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-primary text-white rounded-lg"><i class="fas fa-th-large"></i></button>
+                                <button class="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300"><i class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Product Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=400&fit=crop" alt="Summer Floral Maxi Dress" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">-30%</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="1">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Women's Clothing</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Summer Floral Maxi Dress</h3>
+                                <p class="text-sm text-gray-500 mb-3">By StyleBoutique</p>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xl font-bold text-primary">$69.99</span>
+                                        <span class="text-sm text-gray-400 line-through ml-2">$99.99</span>
+                                    </div>
+                                    <button onclick="addToCart(1, 'Summer Floral Maxi Dress', 69.99)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=400&fit=crop" alt="Classic Slim Fit Shirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">NEW</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="2">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Men's Clothing</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.6</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Classic Slim Fit Shirt</h3>
+                                <p class="text-sm text-gray-500 mb-3">By MenStyle Co.</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$45.00</span>
+                                    <button onclick="addToCart(2, 'Classic Slim Fit Shirt', 45.00)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="Designer Sneakers Limited" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="3">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Shoes</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Designer Sneakers Limited</h3>
+                                <p class="text-sm text-gray-500 mb-3">By FootWear Plus</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$129.00</span>
+                                    <button onclick="addToCart(3, 'Designer Sneakers', 129.00)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 4 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop" alt="Leather Crossbody Bag" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-semibold">TOP RATED</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="4">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Bags</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">5.0</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Leather Crossbody Bag</h3>
+                                <p class="text-sm text-gray-500 mb-3">By BagCraft</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$89.00</span>
+                                    <button onclick="addToCart(4, 'Leather Crossbody Bag', 89.00)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 5 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop" alt="Crystal Pendant Necklace" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="5">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Accessories</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.7</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Crystal Pendant Necklace</h3>
+                                <p class="text-sm text-gray-500 mb-3">By JewelArt</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$35.00</span>
+                                    <button onclick="addToCart(5, 'Crystal Pendant Necklace', 35.00)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card 6 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&h=400&fit=crop" alt="Kids Summer Collection Set" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-accent text-dark px-3 py-1 rounded-full text-xs font-semibold">HOT</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition" data-wishlist="6">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Kids</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Kids Summer Collection Set</h3>
+                                <p class="text-sm text-gray-500 mb-3">By TinyFashion</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$49.99</span>
+                                    <button onclick="addToCart(6, 'Kids Summer Set', 49.99)" class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center mt-12 space-x-2">
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="w-10 h-10 rounded-lg bg-primary text-white">1</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">2</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">3</button>
+                        <span class="px-2">...</span>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">50</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Vendors -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-dark mb-8">Featured Fashion Vendors</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-pink-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">StyleBoutique</h4>
+                    <p class="text-sm text-gray-500">1.2K products</p>
+                </a>
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-blue-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">MenStyle Co.</h4>
+                    <p class="text-sm text-gray-500">890 products</p>
+                </a>
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-purple-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">FootWear Plus</h4>
+                    <p class="text-sm text-gray-500">456 products</p>
+                </a>
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-amber-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">BagCraft</h4>
+                    <p class="text-sm text-gray-500">234 products</p>
+                </a>
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-rose-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">JewelArt</h4>
+                    <p class="text-sm text-gray-500">567 products</p>
+                </a>
+                <a href="#" class="bg-gray-50 rounded-xl p-6 text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fas fa-store text-2xl text-cyan-500"></i>
+                    </div>
+                    <h4 class="font-medium text-dark">TinyFashion</h4>
+                    <p class="text-sm text-gray-500">345 products</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="../index.html" class="flex items-center space-x-3 mb-4 md:mb-0 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                    </span>
+                </a>
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

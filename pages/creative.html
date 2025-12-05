@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Design - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="fashion.html" class="text-dark font-medium hover:text-primary transition">Fashion</a>
+                    <a href="beauty.html" class="text-dark font-medium hover:text-primary transition">Beauty</a>
+                    <a href="crafts.html" class="text-dark font-medium hover:text-primary transition">Crafts</a>
+                    <a href="tours.html" class="text-dark font-medium hover:text-primary transition">Tours</a>
+                    <a href="education.html" class="text-dark font-medium hover:text-primary transition">Education</a>
+                    <a href="skills.html" class="text-dark font-medium hover:text-primary transition">Skills</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Hero -->
+    <section class="relative h-64 md:h-80 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1920&h=600&fit=crop" alt="Creative Design Hero" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-600/80 to-pink-500/70"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-white mb-8 md:mb-0">
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-medium">400+ Creative Freelancers</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Creative Design</h1>
+                        <p class="text-white/90 max-w-lg">Hire talented designers for logos, branding, web design, and more creative services.</p>
+                    </div>
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-paint-brush text-6xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Services -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="font-bold text-dark mb-4">Filters</h3>
+                        
+                        <!-- Service Type Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Service Type</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Logo Design</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Web Design</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Branding</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Illustration</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">UI/UX Design</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Time -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Delivery Time</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">24 Hours</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">3 Days</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">7 Days</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Custom</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Budget Range</h4>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="Min" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" placeholder="Max" class="w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition">
+                            Apply Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Services Grid -->
+                <div class="flex-1">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <p class="text-gray-600">Showing <strong>1-6</strong> of <strong>400+</strong> creative services</p>
+                        <select class="px-4 py-2 border rounded-lg text-sm focus:outline-none focus:border-primary">
+                            <option>Sort by: Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Best Rated</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Service Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=400&h=300&fit=crop" alt="Logo Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold">TOP SELLER</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Logo Design</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">5.0</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Professional Logo Design</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Alex Creative • 3 concepts</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $99</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="Web Design" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">POPULAR</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Web Design</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Modern Website Design</h3>
+                                <p class="text-sm text-gray-500 mb-3">By WebMaster Pro • 5 pages</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $349</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=300&fit=crop" alt="Branding" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Branding</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Complete Brand Identity</h3>
+                                <p class="text-sm text-gray-500 mb-3">By BrandStudio • Full package</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $499</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 4 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=300&fit=crop" alt="Illustration" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Illustration</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Custom Digital Illustration</h3>
+                                <p class="text-sm text-gray-500 mb-3">By ArtMagic • High resolution</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $75</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 5 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1545235617-7a424c1a60cc?w=400&h=300&fit=crop" alt="UI/UX" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">HOT</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">UI/UX Design</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">5.0</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Mobile App UI/UX Design</h3>
+                                <p class="text-sm text-gray-500 mb-3">By UXPro Team • Figma files</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $599</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Card 6 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop" alt="Social Media" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold">NEW</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Social Media</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.7</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Social Media Design Pack</h3>
+                                <p class="text-sm text-gray-500 mb-3">By SocialPro • 30 templates</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">From $149</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center mt-12 space-x-2">
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition"><i class="fas fa-chevron-left"></i></button>
+                        <button class="w-10 h-10 rounded-lg bg-primary text-white">1</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">2</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">3</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="../index.html" class="flex items-center space-x-3 mb-4 md:mb-0 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                    </span>
+                </a>
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

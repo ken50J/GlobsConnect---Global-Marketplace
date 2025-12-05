@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty & Wellness - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="fashion.html" class="text-dark font-medium hover:text-primary transition">Fashion</a>
+                    <a href="beauty.html" class="text-primary font-medium">Beauty</a>
+                    <a href="crafts.html" class="text-dark font-medium hover:text-primary transition">Crafts</a>
+                    <a href="tours.html" class="text-dark font-medium hover:text-primary transition">Tours</a>
+                    <a href="education.html" class="text-dark font-medium hover:text-primary transition">Education</a>
+                    <a href="skills.html" class="text-dark font-medium hover:text-primary transition">Skills</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Hero -->
+    <section class="relative h-64 md:h-80 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1920&h=600&fit=crop" alt="Beauty Hero" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-600/90 to-pink-500/80"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-white mb-8 md:mb-0">
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-medium">Over 3,500+ Products</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Beauty & Wellness</h1>
+                        <p class="text-white/90 max-w-lg">Premium skincare, makeup, haircare, and wellness products from certified beauty experts worldwide.</p>
+                    </div>
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-spa text-6xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Products -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="font-bold text-dark mb-4">Filters</h3>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Subcategory</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Skincare</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Makeup</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Haircare</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Fragrances</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Wellness & Spa</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Natural & Organic</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Price Range</h4>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="Min" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" placeholder="Max" class="w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Rating Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Rating</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">& up</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">& up</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Vendor Type -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Vendor Type</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Verified Vendors</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Top Rated</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition">
+                            Apply Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <!-- Sort & View Options -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <p class="text-gray-600">Showing <strong>1-12</strong> of <strong>3,567</strong> products</p>
+                        <div class="flex items-center space-x-4">
+                            <select class="px-4 py-2 border rounded-lg text-sm focus:outline-none focus:border-primary">
+                                <option>Sort by: Featured</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                                <option>Newest First</option>
+                                <option>Best Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productsGrid">
+                        <!-- Product 1 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop" alt="Skincare Set" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-semibold">New</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-purple-500 text-sm font-medium">Skincare</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Luxury Skincare Gift Set</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(128)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-2xl font-bold text-primary">€89.99</span>
+                                        <span class="text-gray-400 line-through text-sm ml-2">€129.99</span>
+                                    </div>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop" alt="Makeup Palette" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-accent text-dark px-3 py-1 rounded-full text-xs font-semibold">Bestseller</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-pink-500 text-sm font-medium">Makeup</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Professional Makeup Palette</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(256)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-primary">€54.99</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=300&fit=crop" alt="Perfume" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-amber-500 text-sm font-medium">Fragrances</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Luxury Perfume Collection</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(89)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-primary">€120.00</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=400&h=300&fit=crop" alt="Hair Products" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Organic</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-green-500 text-sm font-medium">Haircare</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Organic Hair Treatment Set</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(67)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-2xl font-bold text-primary">€45.00</span>
+                                        <span class="text-gray-400 line-through text-sm ml-2">€60.00</span>
+                                    </div>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=300&fit=crop" alt="Face Masks" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-purple-500 text-sm font-medium">Skincare</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Premium Face Mask Set</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(198)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-primary">€32.99</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition group">
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=300&fit=crop" alt="Essential Oils" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-teal-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Natural</span>
+                                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow hover:bg-pink-50 transition">
+                                    <i class="far fa-heart text-pink-500"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-teal-500 text-sm font-medium">Wellness</span>
+                                <h3 class="font-bold text-dark mt-1 mb-2">Aromatherapy Essential Oils</h3>
+                                <div class="flex items-center mb-3">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-gray-500 text-sm ml-2">(145)</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-2xl font-bold text-primary">€28.50</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <nav class="flex items-center space-x-2">
+                            <button class="w-10 h-10 rounded-lg border hover:bg-primary hover:text-white transition">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-lg bg-primary text-white">1</button>
+                            <button class="w-10 h-10 rounded-lg border hover:bg-primary hover:text-white transition">2</button>
+                            <button class="w-10 h-10 rounded-lg border hover:bg-primary hover:text-white transition">3</button>
+                            <span class="px-2">...</span>
+                            <button class="w-10 h-10 rounded-lg border hover:bg-primary hover:text-white transition">42</button>
+                            <button class="w-10 h-10 rounded-lg border hover:bg-primary hover:text-white transition">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-globe-americas text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">GlobsConnect</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Your global marketplace for beauty, wellness, and self-care products from around the world.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="../index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="faq.html" class="hover:text-white transition">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="fashion.html" class="hover:text-white transition">Fashion</a></li>
+                        <li><a href="beauty.html" class="hover:text-white transition">Beauty</a></li>
+                        <li><a href="crafts.html" class="hover:text-white transition">Crafts</a></li>
+                        <li><a href="education.html" class="hover:text-white transition">Education</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i>info@globsconnect.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>+49 152 1070 9311</li>
+                        <li><i class="fab fa-whatsapp mr-2"></i>WhatsApp Support</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="https://www.instagram.com/globsconnect/" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://wa.me/4915210709311" class="text-gray-400 hover:text-white transition"><i class="fab fa-whatsapp text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2024 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

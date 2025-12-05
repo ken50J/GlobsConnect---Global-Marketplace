@@ -1,0 +1,24 @@
+# GlobsConnect Robots.txt
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://globsconnect.com/sitemap.xml
+
+# Disallow admin pages from indexing
+Disallow: /pages/admin-dashboard.html
+Disallow: /pages/admin-login.html
+
+# Allow important pages
+Allow: /index.html
+Allow: /pages/about.html
+Allow: /pages/contact.html
+Allow: /pages/fashion.html
+Allow: /pages/beauty.html
+Allow: /pages/crafts.html
+Allow: /pages/tours.html
+Allow: /pages/education.html
+Allow: /pages/skills.html
+Allow: /pages/pricing.html

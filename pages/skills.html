@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Learning - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#f59e0b',
+                        dark: '#1e1b4b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-dark font-medium hover:text-primary transition">Home</a>
+                    <a href="fashion.html" class="text-dark font-medium hover:text-primary transition">Fashion</a>
+                    <a href="beauty.html" class="text-dark font-medium hover:text-primary transition">Beauty</a>
+                    <a href="crafts.html" class="text-dark font-medium hover:text-primary transition">Crafts</a>
+                    <a href="tours.html" class="text-dark font-medium hover:text-primary transition">Tours</a>
+                    <a href="education.html" class="text-dark font-medium hover:text-primary transition">Education</a>
+                    <a href="skills.html" class="text-primary font-medium">Skills</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="login.html" class="text-dark font-medium hover:text-primary transition">Login</a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition">
+                        Sign Up Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Hero -->
+    <section class="relative h-64 md:h-80 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&h=600&fit=crop" alt="Skills Learning Hero" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-orange-600/80 to-red-500/70"></div>
+        <div class="absolute inset-0 flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-white mb-8 md:mb-0">
+                        <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-medium">300+ Skill Workshops</span>
+                        <h1 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Skills Learning</h1>
+                        <p class="text-white/90 max-w-lg">Master new skills with hands-on workshops. From coding to cooking, learn it all.</p>
+                    </div>
+                    <div class="w-32 h-32 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <i class="fas fa-tools text-6xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Workshops -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-64 flex-shrink-0">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="font-bold text-dark mb-4">Filters</h3>
+                        
+                        <!-- Skill Category Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Skill Category</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Programming</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Cooking</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Photography</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Music</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">DIY & Repairs</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Format -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Format</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Online Live</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">In-Person</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">Recorded</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="mr-3 accent-primary">
+                                    <span class="text-gray-600">1-on-1</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-medium text-dark mb-3">Price Range</h4>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="Min" class="w-full px-3 py-2 border rounded-lg text-sm">
+                                <span class="text-gray-400">-</span>
+                                <input type="number" placeholder="Max" class="w-full px-3 py-2 border rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition">
+                            Apply Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Workshops Grid -->
+                <div class="flex-1">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+                        <p class="text-gray-600">Showing <strong>1-6</strong> of <strong>300+</strong> workshops</p>
+                        <select class="px-4 py-2 border rounded-lg text-sm focus:outline-none focus:border-primary">
+                            <option>Sort by: Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Best Rated</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Workshop Card 1 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop" alt="Web Development" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold">BESTSELLER</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Programming</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Full Stack Web Development</h3>
+                                <p class="text-sm text-gray-500 mb-3">By David Park • 12-week course</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$299</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop Card 2 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Cooking" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">POPULAR</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Cooking</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">5.0</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Italian Cuisine Masterclass</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Chef Marco Rossi • 4 sessions</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$149</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop Card 3 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=400&h=300&fit=crop" alt="Photography" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Photography</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Portrait Photography Basics</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Sarah Johnson • 6 lessons</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$89</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop Card 4 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=300&fit=crop" alt="Music" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Music</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.9</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Guitar for Beginners</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Mike Thompson • 8 weeks</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$120</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop Card 5 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=400&h=300&fit=crop" alt="DIY" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">NEW</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">DIY & Repairs</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.7</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Home Woodworking Basics</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Robert Wilson • 5 sessions</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$175</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workshop Card 6 -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-xl transition">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop" alt="Gardening" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-gray-500 uppercase">Gardening</span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                        <span class="text-sm text-gray-600 ml-1">4.8</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-dark mb-2">Urban Gardening Workshop</h3>
+                                <p class="text-sm text-gray-500 mb-3">By Lisa Green • 3 sessions</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xl font-bold text-primary">$65</span>
+                                    <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-secondary transition">
+                                        Enroll Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center mt-12 space-x-2">
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition"><i class="fas fa-chevron-left"></i></button>
+                        <button class="w-10 h-10 rounded-lg bg-primary text-white">1</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">2</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition">3</button>
+                        <button class="w-10 h-10 rounded-lg border hover:bg-gray-100 transition"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <a href="../index.html" class="flex items-center space-x-3 mb-4 md:mb-0 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-globe-americas text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                    </span>
+                </a>
+                <p>&copy; 2025 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

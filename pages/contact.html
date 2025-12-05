@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GlobsConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-11 h-11 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition transform group-hover:scale-105">
+                            <i class="fas fa-globe-americas text-white text-xl"></i>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-link text-white text-[7px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight">
+                            <span class="bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-600 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest -mt-1">Global Marketplace</span>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="../index.html" class="text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="about.html" class="text-gray-600 hover:text-primary transition">About</a>
+                    <a href="contact.html" class="text-primary font-semibold">Contact</a>
+                    <a href="pricing.html" class="text-gray-600 hover:text-primary transition">Pricing</a>
+                    <a href="login.html" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary via-purple-600 to-secondary py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold text-white mb-6">Contact Us</h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto">We'd love to hear from you! Whether you have a question, feedback, or just want to say hello, we're here to help.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                    <h2 class="text-4xl font-bold text-dark mt-2 mb-6">We're Here to Help</h2>
+                    <p class="text-gray-600 mb-8">
+                        Have questions about our marketplace? Want to become a vendor? Need support with your order? Our team is ready to assist you with anything you need.
+                    </p>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-dark mb-1">Our Office</h3>
+                                <p class="text-gray-600">Mühlendamm 72</p>
+                                <p class="text-gray-600">22087 Hamburg, Germany</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-2xl text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-dark mb-1">Phone</h3>
+                                <p class="text-gray-600">
+                                    <a href="tel:+4915210709311" class="hover:text-primary transition">+49 152 1070 9311</a>
+                                </p>
+                                <p class="text-gray-500 text-sm">Mon - Fri, 9:00 AM - 6:00 PM (CET)</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-dark mb-1">Email</h3>
+                                <p class="text-gray-600">
+                                    <a href="mailto:info@globsconnect.com" class="hover:text-primary transition">info@globsconnect.com</a>
+                                </p>
+                                <p class="text-gray-500 text-sm">We reply within 24 hours</p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="flex items-start space-x-4 p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-whatsapp text-2xl text-green-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-dark mb-1">WhatsApp</h3>
+                                <p class="text-gray-600">
+                                    <a href="https://wa.me/4915210709311" target="_blank" class="hover:text-green-500 transition">+49 152 1070 9311</a>
+                                </p>
+                                <p class="text-gray-500 text-sm">Quick responses on WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-dark mb-4">Follow Us</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://www.instagram.com/globsconnect/" target="_blank" class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="https://wa.me/4915210709311" target="_blank" class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-sky-500 rounded-xl flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+                        <h3 class="text-2xl font-bold text-dark mb-6">Send Us a Message</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">First Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition" placeholder="Your first name">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">Last Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition" placeholder="Your last name">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition" placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition" placeholder="+49 123 456 7890">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Subject *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition">
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="vendor">Become a Vendor</option>
+                                    <option value="support">Customer Support</option>
+                                    <option value="partnership">Partnership Opportunity</option>
+                                    <option value="feedback">Feedback & Suggestions</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Message *</label>
+                                <textarea required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-primary transition resize-none" placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-xl font-semibold hover:shadow-xl transition transform hover:scale-[1.02]">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+
+                        <p class="text-gray-500 text-sm text-center mt-6">
+                            By submitting this form, you agree to our <a href="#" class="text-primary hover:underline">Privacy Policy</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-dark">Find Us</h2>
+                <p class="text-gray-600 mt-2">Visit our office in Hamburg, Germany</p>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xl">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2369.5!2d10.0183!3d53.5653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTPCsDMzJzU1LjEiTiAxMMKwMDEnMDUuOSJF!5e0!3m2!1sen!2sde!4v1234567890"
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">Common Questions</span>
+                <h2 class="text-4xl font-bold text-dark mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-semibold text-dark flex items-center">
+                        <i class="fas fa-question-circle text-primary mr-3"></i>
+                        How can I become a vendor on GlobsConnect?
+                    </h3>
+                    <p class="text-gray-600 mt-3 ml-8">
+                        Simply click on "Become a Vendor" on our homepage and fill out the registration form. Our team will review your application within 24-48 hours. Once approved, you can start listing your products immediately!
+                    </p>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-semibold text-dark flex items-center">
+                        <i class="fas fa-question-circle text-primary mr-3"></i>
+                        What are the commission rates?
+                    </h3>
+                    <p class="text-gray-600 mt-3 ml-8">
+                        We charge a competitive 10% commission on each sale. There are no hidden fees, no monthly subscriptions for our basic plan. Check our Pricing page for more details on premium plans.
+                    </p>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-semibold text-dark flex items-center">
+                        <i class="fas fa-question-circle text-primary mr-3"></i>
+                        Do you ship internationally?
+                    </h3>
+                    <p class="text-gray-600 mt-3 ml-8">
+                        Yes! GlobsConnect is a global marketplace. Shipping options and costs depend on individual vendors, but we encourage all our vendors to offer international shipping where possible.
+                    </p>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-semibold text-dark flex items-center">
+                        <i class="fas fa-question-circle text-primary mr-3"></i>
+                        How do I contact customer support?
+                    </h3>
+                    <p class="text-gray-600 mt-3 ml-8">
+                        You can reach us via email at info@globsconnect.com, WhatsApp at +49 152 1070 9311, or use the contact form on this page. We typically respond within 24 hours.
+                    </p>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="font-semibold text-dark flex items-center">
+                        <i class="fas fa-question-circle text-primary mr-3"></i>
+                        What payment methods do you accept?
+                    </h3>
+                    <p class="text-gray-600 mt-3 ml-8">
+                        We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers. More payment options will be added soon!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary via-purple-500 to-secondary rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-globe-americas text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold">
+                            <span class="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">Globs</span><span class="bg-gradient-to-r from-purple-400 to-secondary bg-clip-text text-transparent">Connect</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Connecting the world through commerce, creativity, and community.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/globsconnect/" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/4915210709311" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="../index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="fashion.html" class="hover:text-white transition">Fashion & Style</a></li>
+                        <li><a href="#" class="hover:text-white transition">Beauty & Wellness</a></li>
+                        <li><a href="#" class="hover:text-white transition">Handmade Crafts</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tour Guides</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2 text-primary"></i>Mühlendamm 72, 22087 Hamburg, Germany</li>
+                        <li><i class="fas fa-phone mr-2 text-primary"></i>+49 152 1070 9311</li>
+                        <li><i class="fas fa-envelope mr-2 text-primary"></i>info@globsconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 GlobsConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Form Handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
